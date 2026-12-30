@@ -46,6 +46,8 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .hero{background:var(--ink);color:#fbfbf2;border-radius:18px;padding:20px 18px}.hero .note{color:#c4d5dc}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px;font-size:15px}
 .done{background:#e7f7dc;border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:14px}.done b{display:block;font-size:18px;color:#155c2b}
+.stars{display:flex;gap:6px;margin-top:12px}.stars button{flex:1;padding:4px;font-size:26px;line-height:1;border-color:#9fb2ba;color:#9fb2ba}.stars button.on{color:#b87400;border-color:#b87400;background:#fff6dd}
+textarea{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid #9fb2ba;border-radius:12px;padding:10px 12px;min-height:90px;margin-top:12px;resize:vertical}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
 .job{display:grid;gap:12px}
@@ -118,6 +120,10 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin
   <div id="jobs" style="display:grid;gap:16px"></div>
   <details class="card" id="skipbox"><summary id="skipS"></summary><ul id="skip"></ul></details>
   <p class="note" data-t="warn"></p>
+  <form class="card" id="fb"><h2 data-t="fbH"></h2><p class="note" style="margin-top:4px" data-t="fbN"></p>
+   <div class="stars" id="stars" role="group"></div><textarea id="fbT" maxlength="500"></textarea>
+   <p class="err" id="fbE" role="alert"></p><button class="pri full" id="fbGo" type="submit" data-t="fbB"></button></form>
+  <div class="done" id="fbDone" role="status" style="margin-top:0" hidden><b data-t="fbOk"></b><span data-t="fbOk2"></span></div>
   <button type="button" id="out" data-t="out"></button>
  </div>
  <div class="cta" id="cta" style="display:block"><b data-t="ctaH"></b><p style="margin-top:8px">WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener">7210010912</a> / <a href="https://wa.me/917377817377" target="_blank" rel="noopener">7377817377</a></p>
@@ -145,6 +151,7 @@ refH:['2 दोस्तों को SCC Updates भेजें','Send SCC Upd
 misH:['आपकी कुछ जानकारी बाकी है','Some of your details are missing'],misN:['सही भरें, ताकि हम आपके लायक नौकरियाँ ठीक से दिखा सकें।','Fill these correctly so we can show the right jobs for you.'],save:['जानकारी सेव करें','Save details'],saving:['सेव हो रहा है...','Saving...'],choose:['चुनें','Choose'],fillOne:['कम से कम एक जानकारी भरें।','Fill at least one detail.'],
 ntfH:['नई नौकरी निकलते ही फ़ोन पर सूचना पाएँ','Get a phone alert for every new job'],ntfN:['एक बार चालू करें, फिर सूचना अपने आप आएगी।','Turn it on once and alerts will come on their own.'],ntfB:['सूचना चालू करें','Turn on alerts'],ntfOff:['सूचना बंद है। फ़ोन की सेटिंग में इस ऐप की Notifications चालू करें।','Alerts are off. Turn on Notifications for this app in your phone settings.'],ntfOn:['सूचना चालू हो गई।','Alerts are on.'],
 revH:['हमारी सेवा अच्छी लगी?','Did you like our service?'],revN:['Google पर Sahil Cyber Cafe and Virtual Institute का रिव्यू देंगे तो हमें खुशी होगी।','We would be glad if you review Sahil Cyber Cafe and Virtual Institute on Google.'],revB:['रिव्यू दें','Write a review'],revL:['बाद में','Later'],
+fbH:['अपनी राय दें','Share your feedback'],fbN:['ऐप में क्या अच्छा लगा और क्या बेहतर हो सकता है, हमें बताएँ।','Tell us what you liked and what we can improve.'],fbP:['यहाँ लिखें','Write here'],fbB:['राय भेजें','Send feedback'],fbOk:['धन्यवाद! आपकी राय हमें मिल गई है।','Thank you! We have received your feedback.'],fbOk2:['इससे हम ऐप को और बेहतर बनाएँगे।','It will help us improve the app.'],fbMin:['रेटिंग चुनें या कुछ लिखें।','Choose a rating or write something.'],
 warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],out:['बाहर निकलें','Log out'],
 ctaH:['एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe and Virtual Institute पर भरवाएँ।','Get admission, registration and government forms filled at Sahil Cyber Cafe and Virtual Institute.'],
 addr:['3204, बड़ वाला चौक, बहादुरगढ़ रोड, आज़ाद मार्केट के पास, सदर बाज़ार, दिल्ली','3204, Bar Wala Chowk, Bahadurgarh Road, Near Azad Market, Sadar Bazar, Delhi'],
@@ -174,6 +181,7 @@ const SRV=[
 [/^Aapki janm tithi/,'आपकी जन्म तिथि हमारे पास नहीं है।','We do not have your date of birth.'],
 [/^Graduation mein ([\d.]+)% chahiye\. Aapke/,m=>'ग्रेजुएशन में '+m[1]+'% चाहिए। आपके अंक हमारे पास नहीं हैं।',m=>'You need '+m[1]+'% in graduation. We do not have your marks.'],
 [/^Graduation mein ([\d.]+)% chahiye, aapke ([\d.]+)%/,m=>'ग्रेजुएशन में '+m[1]+'% चाहिए, आपके '+m[2]+'% हैं।',m=>'You need '+m[1]+'% in graduation. You have '+m[2]+'%.'],
+[/^Aaj ke liye kaafi/,'आपकी राय हमें पहले ही मिल चुकी है। कृपया कल फिर भेजें।','We already have your feedback. Please send more tomorrow.'],
 [/^Jaankari sahi nahi/,'जानकारी सही नहीं है। एक बार जाँच लें।','Some details are not valid. Please check them.']];
 const $=i=>document.getElementById(i);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -184,7 +192,7 @@ const day=s=>L?s:String(s||'').replace(/[A-Z][a-z]{2}/,m=>MON[m]||m);
 let DEVICE=store.get('scc_device');
 if(!DEVICE){DEVICE=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('');store.set('scc_device',DEVICE)}
 if(store.get('scc_id'))$('sid').value=store.get('scc_id');
-let ME='',LAST=null,LASTDAY='',DATA=null,ERR='';
+let RATE=0,ME='',LAST=null,LASTDAY='',DATA=null,ERR='';
 const okUrl=u=>/^https:\/\/[a-z0-9.-]+\//i.test(u||'');
 const dayNow=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,6 +216,7 @@ function paint(){
  $('err').textContent=ERR==='net'?t('net'):srv(ERR);
  const rb=SERV.map(x=>'<span>'+x[L]+'</span><i>•</i>').join('');$('ribT').innerHTML=rb+rb;
  $('rib').setAttribute('aria-label',(L?'Our services, ask on WhatsApp: ':'हमारी सेवाएँ, WhatsApp पर पूछें: ')+SERV.map(x=>x[L]).join(', '));
+ $('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
  $('rib').href='https://wa.me/917210010912?text='+encodeURIComponent('Namaste, mujhe aapki services ke baare mein jaankari chahiye.');
  if(!standalone)paintGate();
  if(DATA&&!DATA.gate){const keep={};document.querySelectorAll('#mfields [name]').forEach(e=>keep[e.name]=e.value);render(DATA);for(const k in keep){const e=document.querySelector('#mfields [name="'+k+'"]');if(e)e.value=keep[k]}}
@@ -266,6 +275,13 @@ if(!standalone){
   if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(ask);else ask()};
 }
 
+/* ---------- Feedback ---------- */
+function paintStars(){$('stars').innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" class="'+(n<=RATE?'on':'')+'" aria-pressed="'+(n===RATE)+'" aria-label="'+n+' / 5">★</button>').join('')}
+$('stars').onclick=e=>{const b=e.target.closest('button');if(b){RATE=+b.dataset.n;$('fbE').textContent='';paintStars()}};
+$('fb').addEventListener('submit',e=>{e.preventDefault();const x=$('fbT').value.trim();if(!RATE&&!x){$('fbE').textContent=t('fbMin');return}
+ $('fbE').textContent='';$('fbGo').disabled=true;
+ post(Object.assign({},LAST,{action:'feedback',rating:RATE,text:x})).then(d=>{if(!d.ok){$('fbE').textContent=d.error?srv(d.error):t('net');return}RATE=0;$('fbT').value='';paintStars();$('fb').hidden=true;$('fbDone').hidden=false}).catch(()=>{$('fbE').textContent=t('net')}).finally(()=>{$('fbGo').disabled=false})});
+
 /* ---------- Naukriyan ---------- */
 function ageText(j){const y=L?' years':' साल';if(j.minAge&&j.maxAge)return j.minAge+(L?' to ':' से ')+j.maxAge+y+(j.relax?(L?' (includes '+j.relax+' years category relaxation)':' ('+j.relax+' साल की छूट जोड़कर)'):'');return ''}
 function jobCard(j){
@@ -273,10 +289,10 @@ function jobCard(j){
  const left=j.days==null?'':j.days===0?(L?'Last day today':'आज आख़िरी दिन'):L?j.days+(j.days===1?' day left':' days left'):j.days+' दिन बाकी';
  const st=j.states?(j.states==='Sabhi'?t('allIndia'):j.states.split(',').map(s=>hi(STATE,s.trim())).join(', ')):'';
  const rows=[['kedu',j.edu?hi(EDU,j.edu)+(j.regular?', '+t('regular'):''):''],['kpct',j.pct?j.pct+'%':''],['kage',ageText(j)],['ktot',j.total],['kst',st],['kstart',day(j.start)],['klast',day(j.last)],['kfee',j.fee],['ksal',j.salary],['ksel',j.selection],['knote',j.note]].filter(r=>r[1]);
- const why=j.pending?srv(j.pending):j.age!=null?(L?'Your education and age ('+j.age+') match this job.':'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।'):(L?'Your education matches this job.':'आपकी पढ़ाई इसमें मेल खाती है।');
+ const why=j.pending?srv(j.pending):j.extra?(L?'Before you apply, check that you also have: ':'आवेदन से पहले देख लें कि आपके पास यह भी हो: ')+j.extra:j.age!=null?(L?'Your education and age ('+j.age+') match this job.':'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।'):(L?'Your education matches this job.':'आपकी पढ़ाई इसमें मेल खाती है।');
  const wa='https://wa.me/917210010912?text='+encodeURIComponent('Mujhe ye form bharwana hai: '+j.org+', '+j.post+'. Student ID: '+ME);
  return '<article class="card job"><div class="jt"><span class="badge '+b[0]+'">'+t(b[1])+'</span><span class="days">'+esc(left)+'</span></div><div><h3>'+esc(j.post)+'</h3><p class="note">'+esc(j.org)+'</p></div>'+
-  '<p class="why'+(j.pending?' p':'')+'">'+esc(why)+'</p><dl>'+rows.map(r=>'<dt>'+t(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><div class="acts"><a class="btn pri" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t('apply')+'</a>'+
+  '<p class="why'+(j.pending||j.extra?' p':'')+'">'+esc(why)+'</p><dl>'+rows.map(r=>'<dt>'+t(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><div class="acts"><a class="btn pri" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t('apply')+'</a>'+
   (/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(j.site)?'<a class="btn" href="https://'+esc(j.site)+'" target="_blank" rel="noopener">'+t('site')+'</a>':'')+'</div></article>';
 }
 function render(d){
