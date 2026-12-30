@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sahil Cyber Cafe: Naukri Portal</title>
+<title>SCC Updates</title>
 <meta name="theme-color" content="#13242e">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Naukri Portal">
+<meta name="apple-mobile-web-app-title" content="SCC Updates">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -43,26 +44,32 @@ a{color:#d6127e}
 </style>
 </head>
 <body>
-<div class="top"><b>Sahil Cyber Cafe · नौकरी पोर्टल</b><button id="out" hidden style="color:#fbfbf2;border-color:#fbfbf2;min-height:40px">बाहर निकलें</button></div>
+<div class="top"><b>SCC Updates · Sahil Cyber Cafe</b><button id="out" hidden style="color:#fbfbf2;border-color:#fbfbf2;min-height:40px">बाहर निकलें</button></div>
 <div class="wrap">
  <div id="v1">
   <h1>आपकी नौकरियाँ, सिर्फ आपके लिए</h1>
   <p class="note" style="font-size:17px">दुकान से मिली स्टूडेंट ID और PIN डालें। आपकी पढ़ाई और उम्र के हिसाब से आज की सरकारी नौकरियाँ दिखेंगी।</p>
+  <div class="card" id="gate" hidden>
+   <b>SCC Updates ऐप फ़ोन में जोड़ें</b>
+   <p class="note" id="gateTxt" style="margin:6px 0 0"></p>
+   <button class="pri" type="button" id="gateBtn" hidden>ऐप इंस्टॉल करें</button>
+   <p class="note" style="margin:10px 0 0">ऐप जुड़ने के बाद होम स्क्रीन पर SCC Updates आइकन से खोलें और वहीं लॉगिन करें।</p>
+  </div>
   <form class="card" id="f">
    <label for="sid">स्टूडेंट ID</label><input id="sid" placeholder="जैसे SCC-1001" autocomplete="off">
    <label for="pin">PIN (4 अंक)</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
    <p class="err" id="err"></p>
    <button class="pri" id="go" type="submit">मेरी नौकरियाँ देखें</button>
   </form>
-  <div class="inst" id="inst" hidden>
-   <b>फ़ोन में ऐप की तरह रखें</b>
-   <p class="note" id="instTxt" style="margin:4px 0 0"></p>
-   <button type="button" id="instBtn" hidden>होम स्क्रीन पर जोड़ें</button>
-  </div>
  </div>
  <div id="v2" hidden>
   <h1 id="hi"></h1>
   <p class="note" id="prof"></p>
+  <div class="inst" id="nbox" hidden>
+   <b>नई नौकरी निकलते ही फ़ोन पर सूचना पाएँ</b>
+   <p class="note" id="ntxt" style="margin:4px 0 0">एक बार चालू करें, फिर आपके लायक नई नौकरी की सूचना अपने आप आएगी।</p>
+   <button type="button" id="nbtn">सूचना चालू करें</button>
+  </div>
   <div class="grid" id="jobs"></div>
   <details id="skipbox"><summary>ये नौकरियाँ आपके लिए नहीं हैं (कारण देखें)</summary><ul id="skip"></ul></details>
   <div class="cta"><b>फॉर्म भरवाना है?</b> Sahil Cyber Cafe पर आएँ, हम पूरा फॉर्म भर देंगे।</div>
@@ -71,11 +78,19 @@ a{color:#d6127e}
 </div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbz3grdFReUIJ4VXEer8RrA0NCAWNGjxu89HDngEz6jqtStUfc3430wKq7waDRpU61jQDA/exec';
+// OneSignal App ID: account banne ke baad yahan daalein. Khaali ho to suchna wala hissa band rahega.
+const ONESIGNAL_APP_ID='';
 const $=i=>document.getElementById(i);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let DEVICE=store.get('scc_device');
+if(!DEVICE){DEVICE=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('');store.set('scc_device',DEVICE)}
+if(store.get('scc_id'))$('sid').value=store.get('scc_id');
+let ME='';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(d){
  $('go').disabled=false;$('go').textContent='मेरी नौकरियाँ देखें';
  if(d.error){$('err').textContent=d.error;return}
+ ME=d.id||'';store.set('scc_id',ME);setupNotify();
  $('v1').hidden=true;$('v2').hidden=false;$('out').hidden=false;
  $('hi').textContent='नमस्ते '+d.name.split(' ')[0]+' जी';
  $('prof').textContent=[d.edu,d.cat,d.state,'जानकारी '+d.updated+' की'].filter(Boolean).join(' · ');
@@ -92,17 +107,36 @@ function show(d){
  $('skip').innerHTML=d.no.map(n=>'<li><b>'+esc(n.org)+', '+esc(n.post)+':</b> '+esc(n.why)+'</li>').join('');
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;$('go').textContent='खोल रहे हैं...';
- fetch(API,{method:'POST',body:JSON.stringify({id:$('sid').value,pin:$('pin').value})}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
+ fetch(API,{method:'POST',body:JSON.stringify({id:$('sid').value,pin:$('pin').value,device:DEVICE})}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
 $('out').onclick=()=>{$('v2').hidden=true;$('v1').hidden=false;$('out').hidden=true;$('pin').value=''};
 // Home screen par app jodne ka tareeka
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
+const standalone=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let deferred=null;
+// Login sirf home screen wale ऐप se: browser mein sirf install ka tareeka dikhta hai.
 if(!standalone){
- if(ios){$('inst').hidden=false;$('instTxt').textContent='Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें।'}
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false;$('instTxt').textContent='एक बार जोड़ लें, फिर हर बार सीधे ऐप से खोलें।';$('instBtn').hidden=false});
- $('instBtn').onclick=()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$('inst').hidden=true})};
+ $('f').hidden=true;$('gate').hidden=false;
+ $('gateTxt').textContent=ios
+  ?'iPhone पर Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें, फिर Add दबाएँ।'
+  :'Chrome में ऊपर तीन बिंदु (⋮) दबाएँ, फिर "Add to Home screen" या "Install app" चुनें।';
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('gateBtn').hidden=false;$('gateTxt').textContent='नीचे का बटन दबाकर SCC Updates ऐप फ़ोन में जोड़ें।'});
+ $('gateBtn').onclick=()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$('gateBtn').hidden=true;$('gateTxt').textContent='ऐप जुड़ गया हो तो अब होम स्क्रीन से SCC Updates खोलें।'})};
+}
+// Nayi naukri ki suchna (OneSignal)
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+if(ONESIGNAL_APP_ID)OneSignalDeferred.push(async OS=>{await OS.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'naukri/sw.js',serviceWorkerParam:{scope:'/naukri/'}})});
+function setupNotify(){
+ if(!ONESIGNAL_APP_ID||!ME||!('Notification' in window))return;
+ OneSignalDeferred.push(async OS=>{
+  try{await OS.login(ME)}catch(e){}
+  if(Notification.permission==='granted'){$('nbox').hidden=true;return}
+  if(Notification.permission==='denied'){$('nbox').hidden=false;$('nbtn').hidden=true;$('ntxt').textContent='सूचना बंद है। फ़ोन की सेटिंग में इस ऐप की Notifications चालू करें।';return}
+  $('nbox').hidden=false;
+  $('nbtn').onclick=async()=>{try{await OS.Notifications.requestPermission()}catch(e){}
+   if(Notification.permission==='granted'){$('ntxt').textContent='सूचना चालू हो गई।';$('nbtn').hidden=true}};
+ });
 }
 </script>
 </body>

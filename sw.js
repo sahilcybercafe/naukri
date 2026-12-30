@@ -1,6 +1,12 @@
+// OneSignal ka hissa: nayi naukri ki suchna (push notification) isi se aati hai.
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
+
+// Suchna aane par app ke icon par nishaan (jahan phone ise maanta hai).
+self.addEventListener('push', () => { if (self.navigator.setAppBadge) self.navigator.setAppBadge(1).catch(() => {}); });
+
 // Sirf page ki file phone mein rakhta hai, taaki app jaldi khule.
 // Naukriyon ki jaankari hamesha sheet se taaza aati hai, kabhi purani nahi.
-const C = 'naukri-portal-v1';
+const C = 'naukri-portal-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

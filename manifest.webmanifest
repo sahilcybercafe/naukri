@@ -1,6 +1,6 @@
 {
-  "name": "Sahil Cyber Cafe: Naukri Portal",
-  "short_name": "Naukri Portal",
+  "name": "SCC Updates",
+  "short_name": "SCC Updates",
   "description": "Sahil Cyber Cafe ke students ke liye unke laayak sarkari naukriyan",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,18 @@
   "theme_color": "#13242e",
   "lang": "hi",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
-  ]
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./"
 }
