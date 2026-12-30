@@ -53,6 +53,9 @@ a{color:#d6127e}
    <b>SCC Updates ऐप फ़ोन में जोड़ें</b>
    <p class="note" id="gateTxt" style="margin:6px 0 0"></p>
    <button class="pri" type="button" id="gateBtn" hidden>ऐप इंस्टॉल करें</button>
+   <a class="pri" id="chromeBtn" hidden style="display:block;text-align:center;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin-top:16px">Chrome में खोलें</a>
+   <p class="note" id="gateMore" hidden style="margin:10px 0 0"></p>
+   <button type="button" id="copyBtn" hidden style="margin-top:12px">लिंक कॉपी करें</button>
    <p class="note" style="margin:10px 0 0">ऐप जुड़ने के बाद होम स्क्रीन पर SCC Updates आइकन से खोलें और वहीं लॉगिन करें।</p>
   </div>
   <form class="card" id="f">
@@ -118,11 +121,36 @@ let deferred=null;
 // Login sirf home screen wale ऐप se: browser mein sirf install ka tareeka dikhta hai.
 if(!standalone){
  $('f').hidden=true;$('gate').hidden=false;
- $('gateTxt').textContent=ios
-  ?'iPhone पर Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें, फिर Add दबाएँ।'
-  :'Chrome में ऊपर तीन बिंदु (⋮) दबाएँ, फिर "Add to Home screen" या "Install app" चुनें।';
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('gateBtn').hidden=false;$('gateTxt').textContent='नीचे का बटन दबाकर SCC Updates ऐप फ़ोन में जोड़ें।'});
+ const ua=navigator.userAgent, android=/android/i.test(ua);
+ const samsung=/SamsungBrowser/i.test(ua);
+ const otherAndroid=/EdgA|OPR|Opera|Firefox|MiuiBrowser|UCBrowser|YaBrowser|Vivaldi|DuckDuckGo|HeyTap|VivoBrowser|; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
+ const androidChrome=android&&/Chrome\//.test(ua)&&!samsung&&!otherAndroid;
+ const iosSafari=ios&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+ const page=location.href.split('#')[0];
+ const more=t=>{$('gateMore').hidden=false;$('gateMore').textContent=t};
+ if(ios&&iosSafari){
+  $('gateTxt').textContent='Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें, फिर Add दबाएँ।';
+ }else if(ios){
+  $('gateTxt').textContent='ऐप सिर्फ Safari से जुड़ता है। नीचे से लिंक कॉपी करें, Safari खोलकर लिंक डालें, फिर Share (□↑) > "Add to Home Screen" चुनें।';
+  $('copyBtn').hidden=false;
+ }else if(android&&!androidChrome){
+  $('gateTxt').textContent='ये ब्राउज़र ऐप नहीं जोड़ पाता। नीचे का बटन दबाकर यही पेज Chrome में खोलें, फिर वहाँ "ऐप इंस्टॉल करें" दबाएँ।';
+  $('chromeBtn').hidden=false;
+  $('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
+  if(samsung)more('Samsung Internet में भी जोड़ सकते हैं: नीचे मेनू (☰) दबाएँ, फिर "Add page to" > "Home screen" चुनें।');
+  else more('Chrome न खुले तो लिंक कॉपी करके Chrome में खोलें।');
+  $('copyBtn').hidden=false;
+ }else{
+  $('gateTxt').textContent='Chrome में ऊपर तीन बिंदु (⋮) दबाएँ, फिर "Add to Home screen" या "Install app" चुनें।';
+  // Kuch phone ke browser Chrome jaise dikhte hain par install nahi karte: 3 second baad Chrome wala button bhi dikhao.
+  if(android)setTimeout(()=>{if(deferred)return;$('chromeBtn').hidden=false;
+   $('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
+   more('Install का विकल्प न दिखे तो ऊपर "Chrome में खोलें" दबाएँ। ऐप पहले से जुड़ा हो तो होम स्क्रीन से SCC Updates खोलें।')},3000);
+ }
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('gateBtn').hidden=false;$('chromeBtn').hidden=true;$('gateTxt').textContent='नीचे का बटन दबाकर SCC Updates ऐप फ़ोन में जोड़ें।'});
  $('gateBtn').onclick=()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$('gateBtn').hidden=true;$('gateTxt').textContent='ऐप जुड़ गया हो तो अब होम स्क्रीन से SCC Updates खोलें।'})};
+ $('copyBtn').onclick=()=>{const done=()=>{$('copyBtn').textContent='लिंक कॉपी हो गया'};
+  if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(()=>prompt('ये लिंक कॉपी करें:',page));else prompt('ये लिंक कॉपी करें:',page)};
 }
 // Nayi naukri ki suchna (OneSignal)
 window.OneSignalDeferred=window.OneSignalDeferred||[];

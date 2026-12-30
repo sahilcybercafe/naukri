@@ -6,7 +6,7 @@ self.addEventListener('push', () => { if (self.navigator.setAppBadge) self.navig
 
 // Sirf page ki file phone mein rakhta hai, taaki app jaldi khule.
 // Naukriyon ki jaankari hamesha sheet se taaza aati hai, kabhi purani nahi.
-const C = 'naukri-portal-v3';
+const C = 'naukri-portal-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
