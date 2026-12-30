@@ -49,6 +49,7 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .stars{display:flex;gap:6px;margin-top:12px}.stars button{flex:1;padding:4px;font-size:26px;line-height:1;border-color:#9fb2ba;color:#9fb2ba}.stars button.on{color:#b87400;border-color:#b87400;background:#fff6dd}
 textarea{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid #9fb2ba;border-radius:12px;padding:10px 12px;min-height:90px;margin-top:12px;resize:vertical}
 .scc{margin-top:10px;font-size:15px;font-weight:700;background:rgba(255,255,255,.6);border-radius:10px;padding:8px 12px}
+.picks{display:grid;gap:10px;margin-top:14px}.picks button{justify-content:flex-start;text-align:left;border-color:#9fb2ba;gap:12px;font-weight:600}.picks button:before{content:"";flex:none;width:22px;height:22px;border:2px solid #9fb2ba;border-radius:6px}.picks button[aria-pressed=true]{border-color:var(--ok);background:#e7f7dc}.picks button[aria-pressed=true]:before{content:"✓";display:grid;place-items:center;background:var(--ok);border-color:var(--ok);color:#fff;font-size:15px}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
 .job{display:grid;gap:12px}
@@ -112,7 +113,10 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin
   <p class="err" id="gErr" role="alert"></p>
  </div>
  <div id="v2" hidden>
-  <div class="hero" style="display:block"><h1 id="hi"></h1><p class="note" id="cnt" style="margin-top:4px;font-size:17px"></p><div class="chips" id="prof"></div></div>
+  <div class="hero" style="display:block"><h1 id="hi"></h1><p class="note" id="cnt" style="margin-top:4px;font-size:17px"></p><div class="chips" id="prof"></div><button type="button" class="full" id="pfBtn" style="border-color:#fbfbf2" data-t="pfOpen" hidden></button></div>
+  <form class="card" id="pf" hidden><h2 data-t="pfH"></h2><p class="note" style="margin-top:4px" data-t="pfN"></p><div class="picks" id="picks"></div>
+   <p class="err" id="pfE" role="alert"></p><button class="pri full" id="pfGo" type="submit" data-t="pfSave"></button><button type="button" class="full" id="pfX" data-t="pfNo"></button></form>
+  <div class="done" id="pfDone" role="status" style="margin-top:0" hidden><b data-t="pfOk"></b></div>
   <form class="card miss" id="mf" hidden><h2 data-t="misH"></h2><p class="note" style="margin-top:4px" data-t="misN"></p>
    <div class="two" id="mfields"></div><p class="err" id="mErr" role="alert"></p><button class="pri full" id="mGo" type="submit" data-t="save"></button></form>
   <div class="card" id="nbox" hidden><b data-t="ntfH"></b><p class="note" id="ntxt" data-t="ntfN"></p><button type="button" class="full" id="nbtn" data-t="ntfB"></button></div>
@@ -154,6 +158,7 @@ refH:['2 दोस्तों को SCC Updates भेजें','Send SCC Upd
 misH:['आपकी कुछ जानकारी बाकी है','Some of your details are missing'],misN:['सही भरें, ताकि हम आपके लायक नौकरियाँ ठीक से दिखा सकें।','Fill these correctly so we can show the right jobs for you.'],save:['जानकारी सेव करें','Save details'],saving:['सेव हो रहा है...','Saving...'],choose:['चुनें','Choose'],fillOne:['कम से कम एक जानकारी भरें।','Fill at least one detail.'],
 ntfH:['नई नौकरी निकलते ही फ़ोन पर सूचना पाएँ','Get a phone alert for every new job'],ntfN:['एक बार चालू करें, फिर सूचना अपने आप आएगी।','Turn it on once and alerts will come on their own.'],ntfB:['सूचना चालू करें','Turn on alerts'],ntfOff:['सूचना बंद है। फ़ोन की सेटिंग में इस ऐप की Notifications चालू करें।','Alerts are off. Turn on Notifications for this app in your phone settings.'],ntfOn:['सूचना चालू हो गई।','Alerts are on.'],
 revH:['हमारी सेवा अच्छी लगी?','Did you like our service?'],revN:['Google पर Sahil Cyber Cafe and Virtual Institute का रिव्यू देंगे तो हमें खुशी होगी।','We would be glad if you review Sahil Cyber Cafe and Virtual Institute on Google.'],revB:['रिव्यू दें','Write a review'],revL:['बाद में','Later'],
+pfOpen:['नौकरी की पसंद बदलें','Change my job choices'],pfH:['आपको कौन सी नौकरियाँ देखनी हैं?','Which jobs do you want to see?'],pfN:['एक या ज़्यादा चुनें, फिर सेव करें।','Choose one or more, then save.'],pfSave:['पसंद सेव करें','Save my choices'],pfNo:['रहने दें','Cancel'],pfOk:['आपकी पसंद सेव हो गई है।','Your choices are saved.'],pfMin:['कम से कम एक चुनें।','Choose at least one.'],
 fbH:['अपनी राय दें','Share your feedback'],fbN:['ऐप में क्या अच्छा लगा और क्या बेहतर हो सकता है, हमें बताएँ।','Tell us what you liked and what we can improve.'],fbP:['यहाँ लिखें','Write here'],fbB:['राय भेजें','Send feedback'],fbOk:['धन्यवाद! आपकी राय हमें मिल गई है।','Thank you! We have received your feedback.'],fbOk2:['इससे हम ऐप को और बेहतर बनाएँगे।','It will help us improve the app.'],fbMin:['रेटिंग चुनें या कुछ लिखें।','Choose a rating or write something.'],
 warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],out:['बाहर निकलें','Log out'],
 ctaH:['एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe and Virtual Institute पर भरवाएँ।','Get admission, registration and government forms filled at Sahil Cyber Cafe and Virtual Institute.'],
@@ -219,7 +224,7 @@ function paint(){
  $('err').textContent=ERR==='net'?t('net'):srv(ERR);
  const rb=SERV.map(x=>'<span>'+x[L]+'</span><i>•</i>').join('');$('ribT').innerHTML=rb+rb;
  $('rib').setAttribute('aria-label',(L?'Our services, ask on WhatsApp: ':'हमारी सेवाएँ, WhatsApp पर पूछें: ')+SERV.map(x=>x[L]).join(', '));
- $('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
+ paintPicks();$('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
  $('rib').href='https://wa.me/917210010912?text='+encodeURIComponent('Namaste, mujhe aapki services ke baare mein jaankari chahiye.');
  if(!standalone)paintGate();
  if(DATA&&!DATA.gate){const keep={};document.querySelectorAll('#mfields [name]').forEach(e=>keep[e.name]=e.value);render(DATA);for(const k in keep){const e=document.querySelector('#mfields [name="'+k+'"]');if(e)e.value=keep[k]}}
@@ -278,6 +283,18 @@ if(!standalone){
   if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(ask);else ask()};
 }
 
+/* ---------- Naukri ki pasand ---------- */
+// Sheet ka naam: [Hindi, English]. "Delhi Sarkar" chunne par doosre rajyon ki naukriyan bhi dikhti hain.
+const PREF={'Sabhi':['सभी नौकरियाँ','All jobs'],'Bank/Bima':['बैंक और बीमा','Bank and insurance'],'Railway':['रेलवे','Railway'],'Delhi Sarkar':['दिल्ली और दूसरे राज्यों की सरकारी नौकरियाँ','Delhi and other state government jobs'],'Police':['पुलिस और सुरक्षा बल','Police and security forces'],'Teaching':['टीचर','Teaching'],'Other':['अन्य सरकारी नौकरियाँ','Other government jobs']};
+let PICK=[];
+function paintPicks(){$('picks').innerHTML=Object.keys(PREF).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+PICK.includes(k)+'">'+PREF[k][L]+'</button>').join('')}
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,on=PICK.includes(k);PICK=k==='Sabhi'?(on?[]:['Sabhi']):on?PICK.filter(x=>x!==k):PICK.filter(x=>x!=='Sabhi').concat(k);$('pfE').textContent='';paintPicks()};
+$('pfBtn').onclick=()=>{PICK=String(DATA.pref||'Sabhi').split(',').map(x=>x.trim()).filter(x=>PREF[x]);if(PICK.includes('Sabhi'))PICK=['Sabhi'];$('pfE').textContent='';$('pfDone').hidden=true;paintPicks();$('pf').hidden=false;$('pf').scrollIntoView({block:'start'})};
+$('pfX').onclick=()=>{$('pf').hidden=true};
+$('pf').addEventListener('submit',e=>{e.preventDefault();if(!PICK.length){$('pfE').textContent=t('pfMin');return}
+ $('pfE').textContent='';$('pfGo').disabled=true;$('pfGo').textContent=t('saving');
+ post(Object.assign({},LAST,{action:'prefs',list:PICK})).then(d=>{if(!d.ok){$('pfE').textContent=d.error?srv(d.error):t('net');return}return post(LAST).then(x=>{show(x);if(!x.error){$('pf').hidden=true;$('pfDone').hidden=false;scrollTo(0,0)}})}).catch(()=>{$('pfE').textContent=t('net')}).finally(()=>{$('pfGo').disabled=false;$('pfGo').textContent=t('pfSave')})});
+
 /* ---------- Feedback ---------- */
 function paintStars(){$('stars').innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" class="'+(n<=RATE?'on':'')+'" aria-pressed="'+(n===RATE)+'" aria-label="'+n+' / 5">★</button>').join('')}
 $('stars').onclick=e=>{const b=e.target.closest('button');if(b){RATE=+b.dataset.n;$('fbE').textContent='';paintStars()}};
@@ -303,6 +320,7 @@ function render(d){
  $('hi').textContent=L?'Hello '+first:'नमस्ते '+first+' जी';
  $('cnt').textContent=L?(n?n+(n===1?' job matches you':' jobs match you'):'No matching jobs today'):(n?'आपके लायक '+n+(n===1?' नौकरी':' नौकरियाँ'):'आज कोई मेल खाती नौकरी नहीं');
  $('prof').innerHTML=[ME,d.edu&&hi(EDU,d.edu),d.cat&&hi(CAT,d.cat),d.state&&hi(STATE,d.state),(L?'Updated ':'अपडेट ')+day(d.updated)].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('');
+ $('pfBtn').hidden=d.pref===undefined;
  $('jobs').innerHTML=n?d.yes.map(jobCard).join(''):'<div class="card">'+t('none')+'</div>';
  $('skipbox').hidden=!d.no.length;$('skipS').textContent=(L?'Jobs that do not match you (':'जो नौकरियाँ आपके लिए नहीं हैं (')+d.no.length+')';
  $('skip').innerHTML=d.no.map(x=>'<li><b>'+esc(x.org)+', '+esc(x.post)+':</b> '+esc(srv(x.why))+'</li>').join('');
@@ -346,7 +364,7 @@ $('revLink').addEventListener('click',()=>{$('askReview').hidden=true;doUnlock('
 $('revLater').onclick=()=>{$('askReview').hidden=true;doUnlock('review')};
 // App pichhe se wapas aaye aur din badal gaya ho to dobara ginti
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LAST&&LASTDAY&&LASTDAY!==dayNow())relogin()});
-$('out').onclick=()=>{LAST=null;store.set('scc_pin','');$('cta').hidden=false;DATA=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('pin').value='';if($('regLink').href)$('reg').hidden=false;scrollTo(0,0)};
+$('out').onclick=()=>{$('pf').hidden=true;$('pfDone').hidden=true;LAST=null;store.set('scc_pin','');$('cta').hidden=false;DATA=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('pin').value='';if($('regLink').href)$('reg').hidden=false;scrollTo(0,0)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
 // Nayi naukri ki suchna (OneSignal)
