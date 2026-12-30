@@ -19,7 +19,7 @@
 :root{--ink:#13242e;--mut:#4a606c;--line:#d5e0e3;--pink:#c90f74;--sky:#bfe3ee;--ok:#1f7a3a;--warn:#9a4a12}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 'Overpass','Noto Sans Devanagari',system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 .top{background:var(--ink);color:#fbfbf2;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top{flex-wrap:wrap}.top>b{flex:1 1 0}.nos{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:15px;margin-top:-4px}.nos a{color:#ffd34d;font-weight:700;padding:7px 0;text-decoration:none}.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}#out{flex:none;min-height:40px;padding:5px 14px;font-size:15px;border-color:#fbfbf2}#tip{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--ok);border-radius:18px;padding:16px;box-shadow:0 8px 30px rgba(19,36,46,.35);animation:tipin .35s ease-out}#tip small{display:block;font-size:14px;font-weight:700;color:var(--ok)}#tip b{display:block;font-size:20px;line-height:1.35}@keyframes tipin{from{transform:translateY(120%)}}.top b{line-height:1.2}.top small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.top{flex-wrap:wrap}.top>b{flex:1 1 0}.nos{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:15px;margin-top:-4px}.nos a{color:#ffd34d;font-weight:700;padding:7px 0;text-decoration:none}.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}#out{flex:none;min-height:40px;padding:5px 14px;font-size:15px;border-color:#fbfbf2}#tip{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--ok);border-radius:18px;padding:16px;box-shadow:0 8px 30px rgba(19,36,46,.35);animation:tipin .35s ease-out}@keyframes tipin{from{transform:translateY(120%)}}.top b{line-height:1.2}.top small{display:block;font-size:13px;font-weight:400;opacity:.8}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 28px;display:grid;gap:16px}
 .wrap>div:not(.card):not(.cta){display:grid;gap:16px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,6vw,36px);line-height:1.25;font-weight:800}h2{font-size:20px;line-height:1.35}h3{font-size:20px;line-height:1.3}
@@ -48,7 +48,7 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .done{background:#e7f7dc;border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:14px}.done b{display:block;font-size:18px;color:#155c2b}
 .stars{display:flex;gap:6px;margin-top:12px}.stars button{flex:1;padding:4px;font-size:26px;line-height:1;border-color:#6f858f;color:#6f858f}.stars button.on{color:#b87400;border-color:#b87400;background:#fff6dd}
 textarea{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid #6f858f;border-radius:12px;padding:10px 12px;min-height:90px;margin-top:12px;resize:vertical}
-.why5{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}.why5 li{display:grid;grid-template-columns:28px 1fr;gap:10px}.why5 li:before{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font-weight:800;display:grid;place-items:center}.why5 b{display:block}.why5 span{font-size:15px;color:var(--mut)}
+.promo small{display:block;font-size:14px;font-weight:700;color:var(--ok)}.promo b{display:block;font-size:20px;line-height:1.35;margin-top:2px}.promo p{margin-top:8px}.promo .tag{font-weight:700}
 .picks{display:grid;gap:10px;margin-top:14px}.picks button{justify-content:flex-start;text-align:left;border-color:#6f858f;gap:12px;font-weight:600}.picks button:before{content:"";flex:none;width:22px;height:22px;border:2px solid #6f858f;border-radius:6px}.picks button[aria-pressed=true]{border-color:var(--ok);background:#e7f7dc}.picks button[aria-pressed=true]:before{content:"✓";display:grid;place-items:center;background:var(--ok);border-color:var(--ok);color:#fff;font-size:15px}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
@@ -103,7 +103,7 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
    <p class="note" style="margin-top:12px" data-t="onePhone"></p>
    <button class="pri full" id="go" type="submit"></button>
   </form>
-  <div class="card"><h2 data-t="whyH"></h2><ul class="why5" id="why5"></ul></div>
+  <div class="card promo" id="why5"></div>
  </div>
  <div class="card" id="reg" hidden>
   <b data-t="noId"></b>
@@ -140,7 +140,7 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
  <div class="cta" id="cta" style="display:block"><b data-t="ctaH"></b><p style="margin-top:8px">WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener">7210010912</a> / <a href="https://wa.me/917377817377" target="_blank" rel="noopener">7377817377</a></p>
   <p style="font-size:15px;margin-top:6px" data-t="addr"></p></div>
 </div>
-<div id="tip" role="status" hidden><small data-t="whyH"></small><b id="tipH"></b><p class="note" id="tipN" style="margin-top:4px"></p><button type="button" class="full" id="tipX" data-t="okB"></button></div>
+<div id="tip" class="promo" role="status" hidden><div id="tipC"></div><button type="button" class="full" id="tipX" style="margin-top:8px;border-color:transparent" data-t="okB"></button></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbz3grdFReUIJ4VXEer8RrA0NCAWNGjxu89HDngEz6jqtStUfc3430wKq7waDRpU61jQDA/exec';
 // OneSignal App ID: account banne ke baad yahan daalein. Khaali ho to suchna wala hissa band rahega.
@@ -149,7 +149,6 @@ const ONESIGNAL_APP_ID='';
 const T={
 title:['आपकी नौकरियाँ, सिर्फ़ आपके लिए','Your jobs, picked for you'],
 introB:['अपनी पढ़ाई और उम्र के हिसाब से सरकारी नौकरियाँ देखें। पहले ऐप अपने फ़ोन में डालें।','See government jobs that match your education and age. First, put the app on your phone.'],
-whyH:['हम अलग क्यों हैं','Why we are different'],
 introA:['Sahil Cyber Cafe and Virtual Institute से मिली स्टूडेंट ID और PIN एक बार डालें। अगली बार ऐप सीधे खुलेगा।','Enter the Student ID and PIN given by Sahil Cyber Cafe and Virtual Institute. You only need to do this once.'],
 gateH:['फ़ोन में ऐप कैसे डालें','How to get the app on your phone'],
 linkNote:['ऐप का लिंक:','App link:'],
@@ -184,7 +183,7 @@ full:['पूरी जानकारी','Full details'],
 outQ:['लॉग आउट करें? दोबारा खोलने के लिए ID और PIN डालना होगा।','Log out? You will need your ID and PIN to log in again.'],
 sureQ:['क्या यह सही है? सेव करने के बाद आप इसे नहीं बदल पाएँगे।','Is this correct? You cannot change it after saving.'],
 fbH:['अपनी राय दें','Share your feedback'],fbN:['ऐप में क्या अच्छा लगा और क्या बेहतर हो सकता है, हमें बताएँ।','Tell us what you liked and what we can improve.'],fbP:['यहाँ लिखें','Write here'],fbB:['राय भेजें','Send feedback'],fbOk:['धन्यवाद! आपकी राय हमें मिल गई है।','Thank you! We have received your feedback.'],fbOk2:['इससे हम ऐप को और बेहतर बनाएँगे।','It will help us improve the app.'],fbMin:['रेटिंग चुनें या कुछ लिखें।','Choose a rating or write something.'],
-warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त ऑफ़िशियल वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],okB:['ठीक है','OK'],out:['लॉग आउट','Log out'],
+warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त ऑफ़िशियल वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],okB:['अभी नहीं','Not now'],out:['लॉग आउट','Log out'],
 ctaH:['एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe and Virtual Institute पर भरवाएँ।','Get admission, registration and government forms filled at Sahil Cyber Cafe and Virtual Institute.'],
 addr:['3204, बड़ वाला चौक, बहादुरगढ़ रोड, आज़ाद मार्केट के पास, सदर बाज़ार, दिल्ली','3204, Bar Wala Chowk, Bahadurgarh Road, Near Azad Market, Sadar Bazar, Delhi'],
 open:['फ़ॉर्म खुला है','Form open'],soon:['जल्द खुलेगा','Opening soon'],need:['आपकी जानकारी बाकी है','Your details needed'],
@@ -194,8 +193,14 @@ regular:['रेगुलर डिग्री ज़रूरी','regular deg
 net:['काम पूरा नहीं हुआ। अपना इंटरनेट देखें और दोबारा कोशिश करें।','That did not work. Check your internet and try again.']};
 // Upar chalne wale ribbon ki services: [Hindi, English]
 const SERV=[['सरकारी नौकरी के फ़ॉर्म','Government job forms'],['स्कूल और कॉलेज एडमिशन','School and college admission'],['IGNOU, SOL, NIOS','IGNOU, SOL, NIOS'],['आधार और पैन कार्ड','Aadhaar and PAN card'],['GST और ITR','GST and ITR'],['बीमा','Insurance'],['प्रॉपर्टी टैक्स','Property tax'],['रिज़्यूमे और प्रिंट','Resume and printing'],['कंप्यूटर क्लास','Computer classes']];
-// "Hum alag kyon hain": [Hindi heading, Hindi baat, English heading, English baat]
-const WHY=[['सिर्फ़ आपके लायक नौकरियाँ','आपकी पढ़ाई, उम्र, कैटेगरी और राज्य देखकर। लंबी लिस्ट में ढूँढना नहीं पड़ता।','Only jobs that fit you','Based on your education, age, category and state. No long lists to search.']];
+// App ke andar ka prachar. Pehla card install aur login page par bhi dikhta hai. Login ke baad roz ek, baari-baari se.
+// h: heading, n: baat, tag: brand line, b: button, m: WhatsApp par bhara hua message. Har ek [Hindi, English]
+const PROMO=[
+{k:['SCC Updates अलग क्यों है','Why SCC Updates is different'],h:['बाकी वेबसाइट हज़ारों नौकरियाँ दिखाती हैं। SCC Updates बताता है कि आपके लिए कौन सी है।','Other websites show you thousands of jobs. SCC Updates shows which ones are for you.'],n:['और फ़ॉर्म भरने की बारी आए, तो Sahil Cyber Cafe and Virtual Institute आपके साथ है।','And when it is time to fill the form, Sahil Cyber Cafe and Virtual Institute is with you.'],tag:['नौकरी ढूँढने से फ़ॉर्म भरने तक, सब एक जगह।','From finding the job to filling the form, all in one place.'],b:['WhatsApp पर बात करें','Chat with us on WhatsApp'],m:'Namaste, mujhe SCC Updates ke baare mein baat karni hai.'},
+{k:['फ़ॉर्म भरवाना है?','Need help with a form?'],h:['फ़ॉर्म में एक छोटी गलती से अच्छा मौका निकल सकता है।','One small mistake in a form can cost you a good chance.'],n:['फ़ोटो, साइन, फ़ीस और तारीख की चिंता हम पर छोड़ें। आप बस पढ़ाई पर ध्यान दें।','Leave the photo, signature, fees and dates to us. You focus on your studies.'],tag:['आपकी तैयारी, हमारा फ़ॉर्म।','You prepare. We fill the form.'],b:['मेरा फ़ॉर्म भरवाएँ','Get my form filled'],m:'Namaste, mujhe ek form bharwana hai.'},
+{k:['Sahil Cyber Cafe and Virtual Institute','Sahil Cyber Cafe and Virtual Institute'],h:['नौकरी का फ़ॉर्म हो या कोई और काम, एक ही जगह हो जाएगा।','A job form or any other work, get it done in one place.'],n:['एडमिशन, आधार, पैन कार्ड, रिज़्यूमे, प्रिंट और कंप्यूटर क्लास।','Admission, Aadhaar, PAN card, resume, printing and computer classes.'],tag:['आने से पहले WhatsApp पर पूछ लें।','Ask us on WhatsApp before you visit.'],b:['अपना काम बताएँ','Tell us what you need'],m:'Namaste, mujhe ek kaam karwana hai: '}];
+const promo=(p,c)=>'<small>'+p.k[L]+'</small><b>'+p.h[L]+'</b><p class="note">'+p.n[L]+'</p><p class="tag">'+p.tag[L]+'</p><a class="btn full'+c+'" target="_blank" rel="noopener" href="https://wa.me/917210010912?text='+encodeURIComponent((ME?'Student ID: '+ME+'. ':'')+p.m)+'">'+p.b[L]+'</a>';
+const tipNo=()=>(+store.get('scc_tipn')||0)%PROMO.length;
 const EDU={'8th':'8वीं','10th':'10वीं','12th':'12वीं','Graduate':'ग्रेजुएट','Post Graduate':'पोस्ट ग्रेजुएट'};
 const STATE={'Delhi':'दिल्ली','Uttar Pradesh':'उत्तर प्रदेश','Haryana':'हरियाणा','Rajasthan':'राजस्थान','Uttarakhand':'उत्तराखंड','Other':'अन्य'};
 const CAT={},MODE={'Regular':'रेगुलर','Distance/Open':'डिस्टेंस / ओपन (SOL, IGNOU)'};
@@ -254,8 +259,8 @@ function paint(){
  $('err').textContent=ERR==='net'?t('net'):srv(ERR);
  const rb=SERV.map(x=>'<span>'+x[L]+'</span><i>•</i>').join('');$('ribT').innerHTML=rb+rb;
  $('rib').setAttribute('aria-label',(L?'Our services, ask on WhatsApp: ':'हमारी सेवाएँ, WhatsApp पर पूछें: ')+SERV.map(x=>x[L]).join(', '));
- $('why5').innerHTML=WHY.map(w=>'<li><div><b>'+w[L*2]+'</b><span>'+w[L*2+1]+'</span></div></li>').join('');
- $('tipH').textContent=WHY[0][L*2];$('tipN').textContent=WHY[0][L*2+1];
+ $('why5').innerHTML=promo(PROMO[0],'');
+ if(!$('tip').hidden)$('tipC').innerHTML=promo(PROMO[(tipNo()+PROMO.length-1)%PROMO.length],' pri');
  paintPicks();$('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
  $('rib').href='https://wa.me/917210010912?text='+encodeURIComponent('Namaste, mujhe aapki services ke baare mein jaankari chahiye.');
  paintEye();if(gated)paintGate();
@@ -362,8 +367,9 @@ function jobCard(j){
 $('jobs').addEventListener('click',e=>{if(e.target.closest('[data-fill]')){$('mfD').open=true;$('mf').scrollIntoView({block:'start'})}});
 // Login ke 12 second baad, din mein ek baar: hum alag kyon hain. Student kuch likh raha ho to ruk jaata hai.
 let TIP=0;
-function tipSoon(){clearTimeout(TIP);if(store.get('scc_tip')===dayNow())return;TIP=setTimeout(()=>{if(!LAST||$('v2').hidden)return;if(!$('pf').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return tipSoon();store.set('scc_tip',dayNow());$('tip').hidden=false},12000)}
+function tipSoon(){clearTimeout(TIP);if(store.get('scc_tip')===dayNow())return;TIP=setTimeout(()=>{if(!LAST||$('v2').hidden)return;if(!$('pf').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return tipSoon();store.set('scc_tip',dayNow());$('tipC').innerHTML=promo(PROMO[tipNo()],' pri');store.set('scc_tipn',String(tipNo()+1));$('tip').hidden=false},12000)}
 $('tipX').onclick=()=>{$('tip').hidden=true};
+$('tipC').onclick=e=>{if(e.target.closest('a'))$('tip').hidden=true};
 function render(d){
  const keep={};document.querySelectorAll('#mfields [name]').forEach(e=>keep[e.name]=e.value);
  // Jiski aakhri tareekh sabse paas hai wo sabse upar, "jald khulegi" sabse neeche
