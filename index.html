@@ -48,7 +48,7 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .done{background:#e7f7dc;border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:14px}.done b{display:block;font-size:18px;color:#155c2b}
 .stars{display:flex;gap:6px;margin-top:12px}.stars button{flex:1;padding:4px;font-size:26px;line-height:1;border-color:#6f858f;color:#6f858f}.stars button.on{color:#b87400;border-color:#b87400;background:#fff6dd}
 textarea{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid #6f858f;border-radius:12px;padding:10px 12px;min-height:90px;margin-top:12px;resize:vertical}
-.scc{margin-top:10px;font-size:15px;font-weight:700;background:rgba(255,255,255,.6);border-radius:10px;padding:8px 12px}
+.why5{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}.why5 li{display:grid;grid-template-columns:28px 1fr;gap:10px}.why5 li:before{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font-weight:800;display:grid;place-items:center}.why5 b{display:block}.why5 span{font-size:15px;color:var(--mut)}
 .picks{display:grid;gap:10px;margin-top:14px}.picks button{justify-content:flex-start;text-align:left;border-color:#6f858f;gap:12px;font-weight:600}.picks button:before{content:"";flex:none;width:22px;height:22px;border:2px solid #6f858f;border-radius:6px}.picks button[aria-pressed=true]{border-color:var(--ok);background:#e7f7dc}.picks button[aria-pressed=true]:before{content:"✓";display:grid;place-items:center;background:var(--ok);border-color:var(--ok);color:#fff;font-size:15px}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
@@ -79,7 +79,7 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
  <div class="card miss" id="retry" role="status" hidden><b data-t="rtH"></b><p class="note" id="rtN" data-t="rtNew"></p><button type="button" class="pri full" id="rtB" data-t="again"></button></div>
  <div class="card" id="load" role="status" data-t="going" hidden></div>
  <div id="v1">
-  <div><h1 data-t="title"></h1><p class="note" style="margin-top:8px;font-size:17px" id="intro"></p><p class="scc" data-t="scc"></p></div>
+  <div><h1 data-t="title"></h1><p class="note" style="margin-top:8px;font-size:17px" id="intro"></p></div>
   <div class="card" id="gate" hidden>
    <h2 id="gateH" data-t="gateH"></h2><p class="note" id="have" style="margin-top:4px" data-t="have"></p>
    <p class="note" style="margin-top:6px" id="linkNote" data-t="linkNote"></p><div id="qr"></div>
@@ -102,6 +102,7 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
    <p class="note" style="margin-top:12px" data-t="onePhone"></p>
    <button class="pri full" id="go" type="submit"></button>
   </form>
+  <div class="card"><h2 data-t="whyH"></h2><ul class="why5" id="why5"></ul></div>
  </div>
  <div class="card" id="reg" hidden>
   <b data-t="noId"></b>
@@ -130,7 +131,6 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
   <div id="jobs" style="display:grid;gap:16px"></div>
   <details class="card" id="skipbox"><summary id="skipS"></summary><ul id="skip"></ul></details>
   <p class="note"><span data-t="warn"></span> <span id="upd"></span></p>
-  <p class="scc" style="margin:0" data-t="scc"></p>
   <form class="card" id="fb"><h2 data-t="fbH"></h2><p class="note" style="margin-top:4px" data-t="fbN"></p>
    <div class="stars" id="stars" role="group"></div><textarea id="fbT" maxlength="500"></textarea>
    <p class="err" id="fbE" role="alert"></p><button class="full" id="fbGo" type="submit" data-t="fbB"></button></form>
@@ -148,7 +148,7 @@ const ONESIGNAL_APP_ID='';
 const T={
 title:['आपकी नौकरियाँ, सिर्फ़ आपके लिए','Your jobs, picked for you'],
 introB:['अपनी पढ़ाई और उम्र के हिसाब से सरकारी नौकरियाँ देखें। पहले ऐप अपने फ़ोन में डालें।','See government jobs that match your education and age. First, put the app on your phone.'],
-scc:['SCC का मतलब Sahil Cyber Cafe है। यह SSC (Staff Selection Commission) का ऐप नहीं है।','SCC stands for Sahil Cyber Cafe. This is not an app of SSC (Staff Selection Commission).'],
+whyH:['हम अलग क्यों हैं','Why we are different'],
 introA:['Sahil Cyber Cafe and Virtual Institute से मिली स्टूडेंट ID और PIN एक बार डालें। अगली बार ऐप सीधे खुलेगा।','Enter the Student ID and PIN given by Sahil Cyber Cafe and Virtual Institute. You only need to do this once.'],
 gateH:['फ़ोन में ऐप कैसे डालें','How to get the app on your phone'],
 linkNote:['ऐप का लिंक:','App link:'],
@@ -193,6 +193,8 @@ regular:['रेगुलर डिग्री ज़रूरी','regular deg
 net:['काम पूरा नहीं हुआ। अपना इंटरनेट देखें और दोबारा कोशिश करें।','That did not work. Check your internet and try again.']};
 // Upar chalne wale ribbon ki services: [Hindi, English]
 const SERV=[['सरकारी नौकरी के फ़ॉर्म','Government job forms'],['स्कूल और कॉलेज एडमिशन','School and college admission'],['IGNOU, SOL, NIOS','IGNOU, SOL, NIOS'],['आधार और पैन कार्ड','Aadhaar and PAN card'],['GST और ITR','GST and ITR'],['बीमा','Insurance'],['प्रॉपर्टी टैक्स','Property tax'],['रिज़्यूमे और प्रिंट','Resume and printing'],['कंप्यूटर क्लास','Computer classes']];
+// "Hum alag kyon hain": [Hindi heading, Hindi baat, English heading, English baat]
+const WHY=[['सिर्फ़ आपके लायक नौकरियाँ','आपकी पढ़ाई, उम्र, कैटेगरी और राज्य देखकर। लंबी लिस्ट में ढूँढना नहीं पड़ता।','Only jobs that fit you','Based on your education, age, category and state. No long lists to search.'],['साफ़ पता चलता है कि फ़ॉर्म भर सकते हैं या नहीं','कोई नौकरी आपके लिए नहीं है, तो उसका कारण भी लिखा होता है।','Know clearly if you can apply','If a job does not fit you, the app tells you why.'],['ऑफ़िशियल वेबसाइट का लिंक','तारीख और शर्तें आप खुद भी मिला सकते हैं।','Official website link','You can check the dates and conditions yourself.'],['फ़ॉर्म भरवाने की सुविधा','WhatsApp पर पूछें या Sahil Cyber Cafe and Virtual Institute पर आएँ।','Help with filling the form','Ask on WhatsApp or visit Sahil Cyber Cafe and Virtual Institute.'],['हिंदी और English, दोनों में','ऐप और रजिस्ट्रेशन मुफ़्त हैं।','In Hindi and English','The app and registration are free.']];
 const EDU={'8th':'8वीं','10th':'10वीं','12th':'12वीं','Graduate':'ग्रेजुएट','Post Graduate':'पोस्ट ग्रेजुएट'};
 const STATE={'Delhi':'दिल्ली','Uttar Pradesh':'उत्तर प्रदेश','Haryana':'हरियाणा','Rajasthan':'राजस्थान','Uttarakhand':'उत्तराखंड','Other':'अन्य'};
 const CAT={},MODE={'Regular':'रेगुलर','Distance/Open':'डिस्टेंस / ओपन (SOL, IGNOU)'};
@@ -251,6 +253,7 @@ function paint(){
  $('err').textContent=ERR==='net'?t('net'):srv(ERR);
  const rb=SERV.map(x=>'<span>'+x[L]+'</span><i>•</i>').join('');$('ribT').innerHTML=rb+rb;
  $('rib').setAttribute('aria-label',(L?'Our services, ask on WhatsApp: ':'हमारी सेवाएँ, WhatsApp पर पूछें: ')+SERV.map(x=>x[L]).join(', '));
+ $('why5').innerHTML=WHY.map(w=>'<li><div><b>'+w[L*2]+'</b><span>'+w[L*2+1]+'</span></div></li>').join('');
  paintPicks();$('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
  $('rib').href='https://wa.me/917210010912?text='+encodeURIComponent('Namaste, mujhe aapki services ke baare mein jaankari chahiye.');
  paintEye();if(gated)paintGate();
