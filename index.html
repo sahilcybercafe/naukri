@@ -41,6 +41,7 @@ a{color:#d6127e}
 [hidden]{display:none!important}
 .inst{margin-top:16px;background:#fff;border:2px solid #13242e;border-radius:14px;padding:14px 16px}
 .inst button{margin-top:8px}
+.lnkbtn{display:block;text-align:center;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin-top:10px}
 </style>
 </head>
 <body>
@@ -69,6 +70,25 @@ a{color:#d6127e}
    <button class="pri" id="go" type="submit">मेरी नौकरियाँ देखें</button>
   </form>
  </div>
+ <div class="card" id="reg" hidden style="margin-top:16px">
+  <b>ID नहीं है?</b> <a id="regLink" target="_blank" rel="noopener">मुफ़्त रजिस्ट्रेशन फ़ॉर्म भरें</a>
+  <p class="note" style="margin:4px 0 0">फ़ॉर्म भरने के बाद आपकी Student ID और PIN WhatsApp पर आएगा।</p>
+ </div>
+ <div id="v3" hidden>
+  <div class="card" id="gFollow" hidden>
+   <h3>आगे देखने के लिए हमें फ़ॉलो करें</h3>
+   <p class="note" style="margin:6px 0 12px">SCC Updates मुफ़्त रहे, इसके लिए हमारा WhatsApp Channel और Instagram फ़ॉलो करें।</p>
+   <a class="pri lnkbtn" id="chLink" target="_blank" rel="noopener">WhatsApp Channel जॉइन करें</a>
+   <a class="pri lnkbtn" id="igLink" target="_blank" rel="noopener">Instagram फ़ॉलो करें</a>
+   <button type="button" id="followDone" style="width:100%;margin-top:14px">मैंने फ़ॉलो कर लिया, आगे बढ़ें</button>
+  </div>
+  <div class="card" id="gRefer" hidden>
+   <h3>2 दोस्तों को SCC Updates भेजें</h3>
+   <p class="note" style="margin:6px 0 12px">अपने दोस्तों को भी मुफ़्त सरकारी नौकरी अलर्ट दिलाएँ। नीचे दबाकर WhatsApp पर लिंक भेजें।</p>
+   <a class="pri lnkbtn" id="shareLink" target="_blank" rel="noopener">WhatsApp पर दोस्तों को भेजें</a>
+  </div>
+  <p class="err" id="gErr"></p>
+ </div>
  <div id="v2" hidden>
   <h1 id="hi"></h1>
   <p class="note" id="prof"></p>
@@ -77,10 +97,21 @@ a{color:#d6127e}
    <p class="note" id="ntxt" style="margin:4px 0 0">एक बार चालू करें, फिर आपके लायक नई नौकरी की सूचना अपने आप आएगी।</p>
    <button type="button" id="nbtn">सूचना चालू करें</button>
   </div>
+  <div class="inst" id="askReview" hidden>
+   <b>हमारी सेवा अच्छी लगी?</b>
+   <p class="note" style="margin:4px 0 8px">Google पर Sahil Cyber Cafe का review देंगे तो हमें खुशी होगी।</p>
+   <a class="pri lnkbtn" id="revLink" target="_blank" rel="noopener" style="display:inline-block;width:auto;margin:0 8px 0 0">Review दें</a>
+   <button type="button" id="revLater">बाद में</button>
+  </div>
   <div class="grid" id="jobs"></div>
   <details id="skipbox"><summary>ये नौकरियाँ आपके लिए नहीं हैं (कारण देखें)</summary><ul id="skip"></ul></details>
-  <div class="cta"><b>फॉर्म भरवाना है?</b> Sahil Cyber Cafe पर आएँ, हम पूरा फॉर्म भर देंगे।</div>
   <p class="note">फॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।</p>
+ </div>
+<div class="cta">
+  <b>फ़ॉर्म भरवाना है? एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe पर।</b><br>
+  WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener" style="color:#fbfbf2">7210010912</a> /
+  <a href="https://wa.me/917377817377" target="_blank" rel="noopener" style="color:#fbfbf2">7377817377</a><br>
+  <span style="font-size:14px;opacity:.85">बड़ वाला चौक, बहादुरगढ़ रोड, near आज़ाद मार्केट, सदर बाज़ार, दिल्ली</span>
  </div>
 </div>
 <script>
@@ -92,13 +123,19 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 let DEVICE=store.get('scc_device');
 if(!DEVICE){DEVICE=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('');store.set('scc_device',DEVICE)}
 if(store.get('scc_id'))$('sid').value=store.get('scc_id');
-let ME='';
+let ME='',LAST=null,LASTDAY='';
+const okUrl=u=>/^https:\/\/[a-z0-9.-]+\//i.test(u||'');
+const dayNow=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+fetch(API,{method:'POST',body:JSON.stringify({action:'info'})}).then(r=>r.json()).then(d=>{
+ if(d&&/^https:\/\/docs\.google\.com\/forms\//.test(d.formUrl||'')){$('regLink').href=d.formUrl;$('reg').hidden=false}}).catch(()=>{});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(d){
  $('go').disabled=false;$('go').textContent='मेरी नौकरियाँ देखें';
  if(d.error){$('err').textContent=d.error;return}
- ME=d.id||'';store.set('scc_id',ME);setupNotify();
- $('v1').hidden=true;$('v2').hidden=false;$('out').hidden=false;
+ ME=d.id||'';store.set('scc_id',ME);LASTDAY=dayNow();setupNotify();
+ if(d.gate){showGate(d);return}
+ $('v1').hidden=true;$('reg').hidden=true;$('v3').hidden=true;$('v2').hidden=false;$('out').hidden=false;
+ $('askReview').hidden=d.ask!=='review';if(d.ask==='review'&&okUrl(d.review))$('revLink').href=d.review;
  $('hi').textContent='नमस्ते '+d.name.split(' ')[0]+' जी';
  $('prof').textContent=[d.edu,d.cat,d.state,'जानकारी '+d.updated+' की'].filter(Boolean).join(' · ');
  $('jobs').innerHTML=d.yes.length?d.yes.map(j=>{
@@ -114,8 +151,23 @@ function show(d){
  $('skip').innerHTML=d.no.map(n=>'<li><b>'+esc(n.org)+', '+esc(n.post)+':</b> '+esc(n.why)+'</li>').join('');
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;$('go').textContent='खोल रहे हैं...';
- fetch(API,{method:'POST',body:JSON.stringify({id:$('sid').value,pin:$('pin').value,device:DEVICE})}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
-$('out').onclick=()=>{$('v2').hidden=true;$('v1').hidden=false;$('out').hidden=true;$('pin').value=''};
+ fetch(API,{method:'POST',body:JSON.stringify((LAST={id:$('sid').value,pin:$('pin').value,device:DEVICE}))}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
+function post(o){return fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json())}
+function relogin(){if(!LAST)return;post(LAST).then(show).catch(()=>{})}
+function showGate(d){
+ $('v1').hidden=true;$('reg').hidden=true;$('v2').hidden=true;$('v3').hidden=false;$('out').hidden=false;$('gErr').textContent='';
+ $('gFollow').hidden=d.gate!=='follow';$('gRefer').hidden=d.gate!=='refer';
+ if(d.gate==='follow'){if(okUrl(d.channel))$('chLink').href=d.channel;if(okUrl(d.insta))$('igLink').href=d.insta}
+ if(d.gate==='refer'&&okUrl(d.refUrl))$('shareLink').href='https://wa.me/?text='+encodeURIComponent('Muft sarkari naukri alert! Sahil Cyber Cafe ke SCC Updates app mein apni padhai ke hisaab se sarkari naukriyan dekho. Ye form bharo, ID aur PIN WhatsApp par aayega: '+d.refUrl);
+}
+function doUnlock(step){if(!LAST)return Promise.resolve();return post(Object.assign({},LAST,{action:'unlock',step:step})).then(r=>{if(r.error)$('gErr').textContent=r.error;return r}).catch(()=>{$('gErr').textContent='अभी नहीं हो पाया, फिर कोशिश करें।'})}
+$('followDone').onclick=()=>{$('followDone').disabled=true;doUnlock('follow').then(()=>{$('followDone').disabled=false;relogin()})};
+$('shareLink').addEventListener('click',()=>{setTimeout(()=>doUnlock('refer').then(relogin),1500)});
+$('revLink').addEventListener('click',()=>{$('askReview').hidden=true;doUnlock('review')});
+$('revLater').onclick=()=>{$('askReview').hidden=true;doUnlock('review')};
+// App pichhe se wapas aaye aur din badal gaya ho to dobara ginti
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LAST&&LASTDAY&&LASTDAY!==dayNow())relogin()});
+$('out').onclick=()=>{LAST=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('out').hidden=true;$('pin').value='';if($('regLink').href)$('reg').hidden=false};
 // Home screen par app jodne ka tareeka
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
