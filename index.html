@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SCC Updates</title>
+<title>SCC Updates: Sahil Cyber Cafe</title>
 <meta name="theme-color" content="#13242e">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -48,6 +48,7 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .done{background:#e7f7dc;border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:14px}.done b{display:block;font-size:18px;color:#155c2b}
 .stars{display:flex;gap:6px;margin-top:12px}.stars button{flex:1;padding:4px;font-size:26px;line-height:1;border-color:#9fb2ba;color:#9fb2ba}.stars button.on{color:#b87400;border-color:#b87400;background:#fff6dd}
 textarea{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid #9fb2ba;border-radius:12px;padding:10px 12px;min-height:90px;margin-top:12px;resize:vertical}
+.scc{margin-top:10px;font-size:15px;font-weight:700;background:rgba(255,255,255,.6);border-radius:10px;padding:8px 12px}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
 .job{display:grid;gap:12px}
@@ -68,13 +69,13 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin
 </style>
 </head>
 <body>
-<div class="top"><b>SCC Updates<small>Sahil Cyber Cafe and Virtual Institute</small></b>
+<div class="top"><b>SCC Updates<small>Sahil Cyber Cafe Updates</small></b>
  <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button></div></div>
 <a class="rib" id="rib" target="_blank" rel="noopener"><div id="ribT"></div></a>
 <div class="wrap">
  <div class="card" id="load" role="status" data-t="going" hidden></div>
  <div id="v1">
-  <div><h1 data-t="title"></h1><p class="note" style="margin-top:8px;font-size:17px" id="intro"></p></div>
+  <div><h1 data-t="title"></h1><p class="note" style="margin-top:8px;font-size:17px" id="intro"></p><p class="scc" data-t="scc"></p></div>
   <div class="card" id="gate" hidden>
    <h2 data-t="gateH"></h2>
    <p class="note" style="margin-top:6px" data-t="linkNote"></p>
@@ -120,6 +121,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin
   <div id="jobs" style="display:grid;gap:16px"></div>
   <details class="card" id="skipbox"><summary id="skipS"></summary><ul id="skip"></ul></details>
   <p class="note" data-t="warn"></p>
+  <p class="scc" style="margin:0" data-t="scc"></p>
   <form class="card" id="fb"><h2 data-t="fbH"></h2><p class="note" style="margin-top:4px" data-t="fbN"></p>
    <div class="stars" id="stars" role="group"></div><textarea id="fbT" maxlength="500"></textarea>
    <p class="err" id="fbE" role="alert"></p><button class="pri full" id="fbGo" type="submit" data-t="fbB"></button></form>
@@ -136,16 +138,17 @@ const ONESIGNAL_APP_ID='';
 // Dono bhashaon ke shabd. Kuch badalna ho to yahin badlein: [Hindi, English]
 const T={
 title:['आपकी नौकरियाँ, सिर्फ़ आपके लिए','Your jobs, picked for you'],
-introB:['अपनी पढ़ाई और उम्र के हिसाब से सरकारी नौकरियाँ देखें। पहले ऐप फ़ोन में जोड़ें, फिर ऐप खोलकर लॉगिन करें।','See government jobs that match your education and age. First add the app to your phone, then open it and log in.'],
+introB:['यहाँ आपको वही सरकारी नौकरियाँ दिखेंगी जिनका फ़ॉर्म आप भर सकते हैं। शुरू करने के लिए पहले ऐप अपने फ़ोन में डालें।','See only the government jobs you can apply for. To start, put the app on your phone.'],
+scc:['SCC का मतलब Sahil Cyber Cafe है। यह SSC (Staff Selection Commission) का ऐप नहीं है।','SCC stands for Sahil Cyber Cafe. This is not an app of SSC (Staff Selection Commission).'],
 introA:['Sahil Cyber Cafe and Virtual Institute से मिली स्टूडेंट ID और PIN एक बार डालें। अगली बार ऐप सीधे खुलेगा।','Enter the Student ID and PIN given by Sahil Cyber Cafe and Virtual Institute. You only need to do this once.'],
-gateH:['SCC Updates ऐप फ़ोन में जोड़ें','Add the SCC Updates app to your phone'],
-linkNote:['ऐप का लिंक यह है। यह पेज किसी और ब्राउज़र में खोलना हो तो इसे कॉपी करें।','This is the app link. Copy it if you need to open this page in another browser.'],
+gateH:['फ़ोन में ऐप कैसे डालें','How to get the app on your phone'],
+linkNote:['ऐप का लिंक:','App link:'],
 copy:['लिंक कॉपी करें','Copy link'],copied:['कॉपी हो गया','Copied'],
 install:['ऐप इंस्टॉल करें','Install app'],insOk:['ऐप इंस्टॉल हो गया है','App installed successfully'],insOpen:['अब इस पेज को बंद करें और होम स्क्रीन से SCC Updates खोलें।','Now close this page and open SCC Updates from your home screen.'],insIn:['अब अपनी ID और PIN डालकर शुरू करें।','Enter your ID and PIN to get started.'],insGo:['ऐप इंस्टॉल हो रहा है...','Installing the app...'],insWait:['कुछ सेकंड रुकें। होम स्क्रीन पर SCC Updates का आइकन आ जाएगा।','Please wait a few seconds. The SCC Updates icon will appear on your home screen.'],openChrome:['Chrome में खोलें','Open in Chrome'],
-helpWa:['नहीं हो रहा? WhatsApp पर मदद लें','Stuck? Get help on WhatsApp'],
+helpWa:['समझ नहीं आ रहा? WhatsApp पर पूछें','Need help? Ask us on WhatsApp'],
 sid:['स्टूडेंट ID','Student ID'],pin:['PIN (4 अंक)','PIN (4 digits)'],langQ:['जानकारी किस भाषा में चाहिए?','Which language do you want?'],
 go:['मेरी नौकरियाँ देखें','See my jobs'],going:['खोल रहे हैं...','Opening...'],
-noId:['ID नहीं है?','Don\'t have an ID?'],regA:['मुफ़्त रजिस्ट्रेशन फ़ॉर्म भरें','Fill the free registration form'],regN:['फ़ॉर्म भरने के बाद आपकी ID और PIN WhatsApp पर आएगा।','Your ID and PIN will come on WhatsApp after you fill the form.'],
+noId:['ID नहीं है?','Don\'t have an ID?'],regA:['मुफ़्त रजिस्ट्रेशन फ़ॉर्म भरें','Fill the free registration form'],regN:['फ़ॉर्म भरने के बाद ऐप का लिंक, ID और PIN आपके WhatsApp पर आ जाएगा।','After you fill the form, the app link, your ID and PIN will come on WhatsApp.'],
 folH:['आगे देखने के लिए हमें फ़ॉलो करें','Follow us to continue'],folN:['SCC Updates मुफ़्त रहे, इसके लिए हमारा WhatsApp Channel और Instagram फ़ॉलो करें।','Follow our WhatsApp Channel and Instagram to help keep SCC Updates free.'],folC:['WhatsApp Channel जॉइन करें','Join WhatsApp Channel'],folI:['Instagram फ़ॉलो करें','Follow on Instagram'],folD:['मैंने फ़ॉलो कर लिया, आगे बढ़ें','I have followed, continue'],
 refH:['2 दोस्तों को SCC Updates भेजें','Send SCC Updates to 2 friends'],refN:['अपने दोस्तों को भी मुफ़्त सरकारी नौकरी अलर्ट दिलाएँ।','Help your friends get free government job alerts too.'],refB:['WhatsApp पर दोस्तों को भेजें','Share on WhatsApp'],
 misH:['आपकी कुछ जानकारी बाकी है','Some of your details are missing'],misN:['सही भरें, ताकि हम आपके लायक नौकरियाँ ठीक से दिखा सकें।','Fill these correctly so we can show the right jobs for you.'],save:['जानकारी सेव करें','Save details'],saving:['सेव हो रहा है...','Saving...'],choose:['चुनें','Choose'],fillOne:['कम से कम एक जानकारी भरें।','Fill at least one detail.'],
@@ -242,24 +245,24 @@ function paintGate(){
  const chrome=android&&/Chrome\//.test(ua)&&!samsung&&!other;
  const safari=ios&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
  const x=(h,e)=>L?e:h;let S=[],more='';
- const last=x('अब होम स्क्रीन पर <b>SCC Updates</b> का आइकन खोलें और वहीं ID और PIN डालें।','Now open the <b>SCC Updates</b> icon on your home screen and enter your ID and PIN there.');
+ const last=x('अब फ़ोन की स्क्रीन पर <b>SCC Updates</b> का आइकन दिखेगा। उसे खोलें और अपनी ID और PIN डालें।','You will now see the <b>SCC Updates</b> icon on your phone screen. Open it and enter your ID and PIN.');
  $('gateBtn').hidden=!(OS==='android'&&deferred);
  const needChrome=OS==='android'&&android&&!deferred&&!installed&&!busy&&(!chrome||slow);
  $('chromeBtn').hidden=!needChrome;
  if(needChrome)$('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
  if(OS==='ios'){
   const v=+((ua.match(/Version\/(\d+)/)||[])[1]||27);
-  if(!safari)S.push(x('ऊपर का लिंक कॉपी करें और <b>Safari</b> में खोलें।','Copy the link above and open it in <b>Safari</b>.'));
-  if(v>=27)S.push(x('वेब पते के बाईं तरफ़ <b>तीन लाइन (≡)</b> का बटन दबाएँ।','Tap the <b>three lines (≡)</b> on the left of the web address.')+bar('menu'),x('<b>Share</b> दबाएँ।','Tap <b>Share</b>.'));
-  else if(v===26)S.push(x('वेब पते के पास <b>तीन बिंदु (•••)</b> दबाएँ।','Tap the <b>three dots (•••)</b> next to the web address.')+bar('more'),x('<b>Share</b> दबाएँ।','Tap <b>Share</b>.'));
-  else S.push(x('<b>Share</b> बटन दबाएँ (डिब्बा जिसमें ऊपर तीर है)।','Tap the <b>Share</b> button (a box with an up arrow).')+bar('share'));
-  S.push(x('<b>Add to Home Screen</b> चुनें। न दिखे तो पहले <b>View More</b> दबाएँ या नीचे खिसकाएँ।','Choose <b>Add to Home Screen</b>. If you cannot see it, tap <b>View More</b> or scroll down.'),x('ऊपर <b>Add</b> दबाएँ।','Tap <b>Add</b> at the top.'),last);
-  if(v>=26)more=x('आपके Safari में Share बटन (डिब्बा जिसमें ऊपर तीर है) सीधे दिख रहा हो तो वही दबाएँ और अगला चरण करें।','If you can already see the Share button (a box with an up arrow), tap it and go to the next step.');
- }else if(deferred){S=[x('ऊपर <b>ऐप इंस्टॉल करें</b> दबाएँ।','Tap <b>Install app</b> above.'),x('खुलने वाले डिब्बे में <b>Install</b> दबाएँ।','Tap <b>Install</b> in the box that opens.'),last]}
+  if(!safari)S.push(x('ऊपर <b>लिंक कॉपी करें</b> दबाएँ। फिर <b>Safari</b> खोलें और लिंक वहाँ पेस्ट करें।','Tap <b>Copy link</b> above. Then open <b>Safari</b> and paste the link there.'));
+  if(v>=27)S.push(x('जहाँ वेबसाइट का नाम लिखा है, उसके बाईं ओर <b>तीन लाइन (≡)</b> वाला बटन दबाएँ। चित्र देखें:','Look for the website name. Tap the <b>three lines (≡)</b> button on its left. See the picture:')+bar('menu'),x('एक लिस्ट खुलेगी। उसमें <b>Share</b> दबाएँ।','A list will open. Tap <b>Share</b> in it.'));
+  else if(v===26)S.push(x('जहाँ वेबसाइट का नाम लिखा है, उसके पास <b>तीन बिंदु (•••)</b> वाला बटन दबाएँ। चित्र देखें:','Look for the website name. Tap the <b>three dots (•••)</b> button next to it. See the picture:')+bar('more'),x('एक लिस्ट खुलेगी। उसमें <b>Share</b> दबाएँ।','A list will open. Tap <b>Share</b> in it.'));
+  else S.push(x('स्क्रीन के नीचे <b>Share</b> वाला बटन दबाएँ। चित्र देखें:','Tap the <b>Share</b> button at the bottom of the screen. See the picture:')+bar('share'));
+  S.push(x('अब <b>Add to Home Screen</b> दबाएँ। यह न दिखे तो <b>View More</b> दबाएँ या लिस्ट को ऊपर सरकाएँ।','Now tap <b>Add to Home Screen</b>. If you do not see it, tap <b>View More</b> or scroll down the list.'),x('ऊपर कोने में <b>Add</b> दबाएँ। बस, ऐप फ़ोन में आ गया।','Tap <b>Add</b> in the top corner. The app is now on your phone.'),last);
+  if(v>=26)more=x('यह बटन न मिले? अगर स्क्रीन पर Share का बटन (चौकोर डिब्बे से ऊपर जाता तीर) दिख रहा है, तो सीधे वही दबाएँ।','Cannot find this button? If you see the Share button (an arrow going up from a square box), just tap that.');
+ }else if(deferred){S=[x('ऊपर गुलाबी बटन <b>ऐप इंस्टॉल करें</b> दबाएँ।','Tap the pink <b>Install app</b> button above.'),x('फ़ोन पूछेगा, तब <b>Install</b> दबाएँ।','When your phone asks, tap <b>Install</b>.'),last]}
  else if(installed||busy)S=[last];
  else{
-  if(!chrome)S.push(android?x('ऊपर <b>Chrome में खोलें</b> दबाएँ।','Tap <b>Open in Chrome</b> above.'):x('यही लिंक अपने फ़ोन के <b>Google Chrome</b> में खोलें।','Open this link in <b>Google Chrome</b> on your phone.'));
-  S.push(x('<b>ऐप इंस्टॉल करें</b> बटन आए तो वही दबाएँ। न आए तो ऊपर <b>तीन बिंदु (⋮)</b> दबाएँ।','If you see an <b>Install app</b> button, tap it. If not, tap the <b>three dots (⋮)</b> at the top.'),x('<b>Add to Home screen</b> या <b>Install app</b> चुनें।','Choose <b>Add to Home screen</b> or <b>Install app</b>.'),last);
+  if(!chrome)S.push(android?x('ऊपर गुलाबी बटन <b>Chrome में खोलें</b> दबाएँ।','Tap the pink <b>Open in Chrome</b> button above.'):x('अपने फ़ोन में <b>Google Chrome</b> खोलें और ऊपर दिया गया लिंक डालें।','On your phone, open <b>Google Chrome</b> and enter the link given above.'));
+  S.push(x('गुलाबी <b>ऐप इंस्टॉल करें</b> बटन दिखे तो उसे दबाएँ। न दिखे तो Chrome में सबसे ऊपर <b>तीन बिंदु (⋮)</b> दबाएँ।','If you see a pink <b>Install app</b> button, tap it. If not, tap the <b>three dots (⋮)</b> at the very top of Chrome.'),x('लिस्ट में <b>Add to Home screen</b> या <b>Install app</b> दबाएँ। फिर <b>Install</b> दबाएँ।','In the list, tap <b>Add to Home screen</b> or <b>Install app</b>. Then tap <b>Install</b>.'),last);
  }
  const dn=OS==='android'&&(installed||busy);$('done').hidden=!dn;if(dn){$('doneH').textContent=t(installed?'insOk':'insGo');$('doneN').textContent=t(installed?'insOpen':'insWait')}
  $('steps').hidden=dn;$('steps').innerHTML=S.map(i=>'<li><div>'+i+'</div></li>').join('');$('gateMore').textContent=more;$('gateMore').hidden=!more;
@@ -289,7 +292,7 @@ function jobCard(j){
  const left=j.days==null?'':j.days===0?(L?'Last day today':'आज आख़िरी दिन'):L?j.days+(j.days===1?' day left':' days left'):j.days+' दिन बाकी';
  const st=j.states?(j.states==='Sabhi'?t('allIndia'):j.states.split(',').map(s=>hi(STATE,s.trim())).join(', ')):'';
  const rows=[['kedu',j.edu?hi(EDU,j.edu)+(j.regular?', '+t('regular'):''):''],['kpct',j.pct?j.pct+'%':''],['kage',ageText(j)],['ktot',j.total],['kst',st],['kstart',day(j.start)],['klast',day(j.last)],['kfee',j.fee],['ksal',j.salary],['ksel',j.selection],['knote',j.note]].filter(r=>r[1]);
- const why=j.pending?srv(j.pending):j.extra?(L?'Before you apply, check that you also have: ':'आवेदन से पहले देख लें कि आपके पास यह भी हो: ')+j.extra:j.age!=null?(L?'Your education and age ('+j.age+') match this job.':'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।'):(L?'Your education matches this job.':'आपकी पढ़ाई इसमें मेल खाती है।');
+ const why=j.pending?srv(j.pending):j.extra?(L?'Before you apply, check this: ':'आवेदन से पहले यह ज़रूर देख लें: ')+j.extra:j.age!=null?(L?'Your education and age ('+j.age+') match this job.':'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।'):(L?'Your education matches this job.':'आपकी पढ़ाई इसमें मेल खाती है।');
  const wa='https://wa.me/917210010912?text='+encodeURIComponent('Mujhe ye form bharwana hai: '+j.org+', '+j.post+'. Student ID: '+ME);
  return '<article class="card job"><div class="jt"><span class="badge '+b[0]+'">'+t(b[1])+'</span><span class="days">'+esc(left)+'</span></div><div><h3>'+esc(j.post)+'</h3><p class="note">'+esc(j.org)+'</p></div>'+
   '<p class="why'+(j.pending||j.extra?' p':'')+'">'+esc(why)+'</p><dl>'+rows.map(r=>'<dt>'+t(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><div class="acts"><a class="btn pri" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t('apply')+'</a>'+
