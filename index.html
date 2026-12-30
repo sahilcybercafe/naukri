@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahil Cyber Cafe: Naukri Portal</title>
+<meta name="theme-color" content="#13242e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Naukri Portal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#bfe3ee;color:#13242e;font:17px/1.6 'Overpass','Noto Sans Devanagari',system-ui,sans-serif}
+.top{background:#13242e;color:#fbfbf2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1,h3{margin:0;line-height:1.15;font-weight:800}h1{font-size:clamp(26px,5vw,40px)}h3{font-size:19px}
+.card{background:#fff;border:1px solid #cfd9db;border-radius:16px;padding:20px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:16px;border:1.5px solid #cfd9db;border-radius:10px;padding:10px 12px;min-height:48px}
+button{font:inherit;font-weight:700;font-size:16px;border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;border:1.5px solid #13242e;background:transparent;color:inherit}
+.pri{background:#d6127e;border-color:#d6127e;color:#fff;width:100%;margin-top:16px}
+.err{color:#d6127e;font-weight:700;min-height:1.6em;margin-top:8px}
+.note{font-size:14px;color:#3f5561}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.job{background:#fff;border:1px solid #cfd9db;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.badge{align-self:flex-start;font-size:13px;font-weight:800;border-radius:6px;padding:3px 9px;color:#fff;background:#1f7a3a}
+.soon{background:#a8551b}.wait{background:#3f5561}
+.why{background:#e7f7dc;border-radius:10px;padding:8px 10px;font-size:15px}
+.last{margin-top:auto;border-top:1px solid #cfd9db;padding-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.last b{color:#d6127e;font-size:18px}
+details{margin-top:16px;background:#fff;border:1px dashed #a8551b;border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:#a8551b}
+.cta{margin-top:16px;background:#13242e;color:#fbfbf2;border-radius:14px;padding:14px 18px}
+a{color:#d6127e}
+[hidden]{display:none!important}
+.inst{margin-top:16px;background:#fff;border:2px solid #13242e;border-radius:14px;padding:14px 16px}
+.inst button{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><b>Sahil Cyber Cafe · नौकरी पोर्टल</b><button id="out" hidden style="color:#fbfbf2;border-color:#fbfbf2;min-height:40px">बाहर निकलें</button></div>
+<div class="wrap">
+ <div id="v1">
+  <h1>आपकी नौकरियाँ, सिर्फ आपके लिए</h1>
+  <p class="note" style="font-size:17px">दुकान से मिली स्टूडेंट ID और PIN डालें। आपकी पढ़ाई और उम्र के हिसाब से आज की सरकारी नौकरियाँ दिखेंगी।</p>
+  <form class="card" id="f">
+   <label for="sid">स्टूडेंट ID</label><input id="sid" placeholder="जैसे SCC-1001" autocomplete="off">
+   <label for="pin">PIN (4 अंक)</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+   <p class="err" id="err"></p>
+   <button class="pri" id="go" type="submit">मेरी नौकरियाँ देखें</button>
+  </form>
+  <div class="inst" id="inst" hidden>
+   <b>फ़ोन में ऐप की तरह रखें</b>
+   <p class="note" id="instTxt" style="margin:4px 0 0"></p>
+   <button type="button" id="instBtn" hidden>होम स्क्रीन पर जोड़ें</button>
+  </div>
+ </div>
+ <div id="v2" hidden>
+  <h1 id="hi"></h1>
+  <p class="note" id="prof"></p>
+  <div class="grid" id="jobs"></div>
+  <details id="skipbox"><summary>ये नौकरियाँ आपके लिए नहीं हैं (कारण देखें)</summary><ul id="skip"></ul></details>
+  <div class="cta"><b>फॉर्म भरवाना है?</b> Sahil Cyber Cafe पर आएँ, हम पूरा फॉर्म भर देंगे।</div>
+  <p class="note">फॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।</p>
+ </div>
+</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbz3grdFReUIJ4VXEer8RrA0NCAWNGjxu89HDngEz6jqtStUfc3430wKq7waDRpU61jQDA/exec';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(d){
+ $('go').disabled=false;$('go').textContent='मेरी नौकरियाँ देखें';
+ if(d.error){$('err').textContent=d.error;return}
+ $('v1').hidden=true;$('v2').hidden=false;$('out').hidden=false;
+ $('hi').textContent='नमस्ते '+d.name.split(' ')[0]+' जी';
+ $('prof').textContent=[d.edu,d.cat,d.state,'जानकारी '+d.updated+' की'].filter(Boolean).join(' · ');
+ $('jobs').innerHTML=d.yes.length?d.yes.map(j=>{
+  const b=j.pending?['wait','जानकारी चाहिए']:j.soon?['soon','जल्द खुलेगी']:['','फॉर्म खुला है'];
+  const why=j.pending||(j.age!=null?'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।':'आपकी पढ़ाई इसमें मेल खाती है।');
+  return '<div class="job"><span class="badge '+b[0]+'">'+b[1]+'</span><div class="note">'+esc(j.org)+'</div><h3>'+esc(j.post)+'</h3>'+
+   (j.total?'<div>कुल पद: <b>'+esc(j.total)+'</b></div>':'')+(j.soon&&j.start?'<div>फॉर्म शुरू: <b>'+esc(j.start)+'</b></div>':'')+
+   (j.note?'<div class="note">'+esc(j.note)+'</div>':'')+'<div class="why">'+esc(why)+'</div>'+
+   '<div class="last"><div><span class="note">आख़िरी तारीख </span><b>'+esc(j.last)+'</b>'+(j.days!=null?'<div class="note">'+(j.days===0?'आज आख़िरी दिन':j.days+' दिन बाकी')+'</div>':'')+'</div>'+
+   (/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(j.site)?'<a href="https://'+esc(j.site)+'" target="_blank" rel="noopener">'+esc(j.site)+'</a>':'')+'</div></div>'}).join('')
+  :'<div class="card">आज आपके लिए कोई नई नौकरी नहीं है। आपके लायक नौकरी निकलते ही यहाँ दिखेगी।</div>';
+ $('skipbox').hidden=!d.no.length;
+ $('skip').innerHTML=d.no.map(n=>'<li><b>'+esc(n.org)+', '+esc(n.post)+':</b> '+esc(n.why)+'</li>').join('');
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;$('go').textContent='खोल रहे हैं...';
+ fetch(API,{method:'POST',body:JSON.stringify({id:$('sid').value,pin:$('pin').value})}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
+$('out').onclick=()=>{$('v2').hidden=true;$('v1').hidden=false;$('out').hidden=true;$('pin').value=''};
+// Home screen par app jodne ka tareeka
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred=null;
+if(!standalone){
+ if(ios){$('inst').hidden=false;$('instTxt').textContent='Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें।'}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false;$('instTxt').textContent='एक बार जोड़ लें, फिर हर बार सीधे ऐप से खोलें।';$('instBtn').hidden=false});
+ $('instBtn').onclick=()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$('inst').hidden=true})};
+}
+</script>
+</body>
+</html>
