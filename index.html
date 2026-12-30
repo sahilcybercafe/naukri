@@ -45,6 +45,7 @@ a{color:var(--pink)}[hidden]{display:none!important}
 .seg{display:flex;gap:8px;margin-top:12px}.seg button{flex:1}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .hero{background:var(--ink);color:#fbfbf2;border-radius:18px;padding:20px 18px}.hero .note{color:#c4d5dc}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px;font-size:15px}
+.done{background:#e7f7dc;border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:14px}.done b{display:block;font-size:18px;color:#155c2b}
 .miss{border:2px solid #f0a202}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
 .job{display:grid;gap:12px}
@@ -79,10 +80,12 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin
    <div class="seg" role="group"><button type="button" data-os="android">Android</button><button type="button" data-os="ios">iPhone</button></div>
    <button class="pri full" type="button" id="gateBtn" data-t="install" hidden></button>
    <a class="btn pri full" id="chromeBtn" data-t="openChrome" hidden></a>
+   <div class="done" id="done" role="status" hidden><b id="doneH"></b><span id="doneN"></span></div>
    <ol class="steps" id="steps"></ol>
    <p class="note" id="gateMore" style="margin-top:14px"></p>
    <a class="btn full" id="helpBtn" target="_blank" rel="noopener" data-t="helpWa"></a>
   </div>
+  <div class="done" id="hello" role="status" style="margin-top:0" hidden><b data-t="insOk"></b><span data-t="insIn"></span></div>
   <form class="card" id="f">
    <label for="sid" style="margin-top:0" data-t="sid"></label><input id="sid" placeholder="SCC-1001" autocomplete="off" autocapitalize="characters">
    <label for="pin" data-t="pin"></label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
@@ -132,7 +135,7 @@ introA:['Sahil Cyber Cafe and Virtual Institute से मिली स्टू
 gateH:['SCC Updates ऐप फ़ोन में जोड़ें','Add the SCC Updates app to your phone'],
 linkNote:['ऐप का लिंक यह है। यह पेज किसी और ब्राउज़र में खोलना हो तो इसे कॉपी करें।','This is the app link. Copy it if you need to open this page in another browser.'],
 copy:['लिंक कॉपी करें','Copy link'],copied:['कॉपी हो गया','Copied'],
-install:['ऐप इंस्टॉल करें','Install app'],openChrome:['Chrome में खोलें','Open in Chrome'],
+install:['ऐप इंस्टॉल करें','Install app'],insOk:['ऐप इंस्टॉल हो गया है','App installed successfully'],insOpen:['अब इस पेज को बंद करें और होम स्क्रीन से SCC Updates खोलें।','Now close this page and open SCC Updates from your home screen.'],insIn:['अब अपनी ID और PIN डालकर शुरू करें।','Enter your ID and PIN to get started.'],insGo:['ऐप इंस्टॉल हो रहा है...','Installing the app...'],insWait:['कुछ सेकंड रुकें। होम स्क्रीन पर SCC Updates का आइकन आ जाएगा।','Please wait a few seconds. The SCC Updates icon will appear on your home screen.'],openChrome:['Chrome में खोलें','Open in Chrome'],
 helpWa:['नहीं हो रहा? WhatsApp पर मदद लें','Stuck? Get help on WhatsApp'],
 sid:['स्टूडेंट ID','Student ID'],pin:['PIN (4 अंक)','PIN (4 digits)'],langQ:['जानकारी किस भाषा में चाहिए?','Which language do you want?'],
 go:['मेरी नौकरियाँ देखें','See my jobs'],going:['खोल रहे हैं...','Opening...'],
@@ -192,7 +195,7 @@ const standalone=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(d
 const ua=navigator.userAgent,android=/android/i.test(ua);
 const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const page=location.href.split(/[?#]/)[0];
-let OS=ios?'ios':'android',deferred=null,installed=false,slow=false;
+let OS=ios?'ios':'android',deferred=null,installed=false,busy=false,slow=false;
 
 function setLang(n){L=n;store.set('scc_lang',n?'en':'hi');paint()}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang==='en'?1:0));
@@ -232,7 +235,7 @@ function paintGate(){
  const x=(h,e)=>L?e:h;let S=[],more='';
  const last=x('अब होम स्क्रीन पर <b>SCC Updates</b> का आइकन खोलें और वहीं ID और PIN डालें।','Now open the <b>SCC Updates</b> icon on your home screen and enter your ID and PIN there.');
  $('gateBtn').hidden=!(OS==='android'&&deferred);
- const needChrome=OS==='android'&&android&&!deferred&&!installed&&(!chrome||slow);
+ const needChrome=OS==='android'&&android&&!deferred&&!installed&&!busy&&(!chrome||slow);
  $('chromeBtn').hidden=!needChrome;
  if(needChrome)$('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
  if(OS==='ios'){
@@ -244,20 +247,21 @@ function paintGate(){
   S.push(x('<b>Add to Home Screen</b> चुनें। न दिखे तो पहले <b>View More</b> दबाएँ या नीचे खिसकाएँ।','Choose <b>Add to Home Screen</b>. If you cannot see it, tap <b>View More</b> or scroll down.'),x('ऊपर <b>Add</b> दबाएँ।','Tap <b>Add</b> at the top.'),last);
   if(v>=26)more=x('आपके Safari में Share बटन (डिब्बा जिसमें ऊपर तीर है) सीधे दिख रहा हो तो वही दबाएँ और अगला चरण करें।','If you can already see the Share button (a box with an up arrow), tap it and go to the next step.');
  }else if(deferred){S=[x('ऊपर <b>ऐप इंस्टॉल करें</b> दबाएँ।','Tap <b>Install app</b> above.'),x('खुलने वाले डिब्बे में <b>Install</b> दबाएँ।','Tap <b>Install</b> in the box that opens.'),last]}
- else if(installed)S=[last];
+ else if(installed||busy)S=[last];
  else{
   if(!chrome)S.push(android?x('ऊपर <b>Chrome में खोलें</b> दबाएँ।','Tap <b>Open in Chrome</b> above.'):x('यही लिंक अपने फ़ोन के <b>Google Chrome</b> में खोलें।','Open this link in <b>Google Chrome</b> on your phone.'));
   S.push(x('<b>ऐप इंस्टॉल करें</b> बटन आए तो वही दबाएँ। न आए तो ऊपर <b>तीन बिंदु (⋮)</b> दबाएँ।','If you see an <b>Install app</b> button, tap it. If not, tap the <b>three dots (⋮)</b> at the top.'),x('<b>Add to Home screen</b> या <b>Install app</b> चुनें।','Choose <b>Add to Home screen</b> or <b>Install app</b>.'),last);
  }
- $('steps').innerHTML=S.map(i=>'<li><div>'+i+'</div></li>').join('');$('gateMore').textContent=more;$('gateMore').hidden=!more;
+ const dn=OS==='android'&&(installed||busy);$('done').hidden=!dn;if(dn){$('doneH').textContent=t(installed?'insOk':'insGo');$('doneN').textContent=t(installed?'insOpen':'insWait')}
+ $('steps').hidden=dn;$('steps').innerHTML=S.map(i=>'<li><div>'+i+'</div></li>').join('');$('gateMore').textContent=more;$('gateMore').hidden=!more;
  $('helpBtn').href='https://wa.me/917210010912?text='+encodeURIComponent('SCC Updates app phone mein nahi jud raha, madad chahiye. Phone: '+(OS==='ios'?'iPhone':'Android'));
 }
 if(!standalone){
  $('f').hidden=true;$('gate').hidden=false;
  if(android)setTimeout(()=>{slow=true;if(!deferred)paintGate()},3000);
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;paintGate()});
- addEventListener('appinstalled',()=>{installed=true;deferred=null;paintGate()});
- $('gateBtn').onclick=()=>{if(!deferred)return;const d=deferred;d.prompt();d.userChoice.then(c=>{installed=c&&c.outcome==='accepted';deferred=null;paintGate()})};
+ addEventListener('appinstalled',()=>{installed=true;busy=false;deferred=null;paintGate();$('done').scrollIntoView({block:'center'})});
+ $('gateBtn').onclick=()=>{if(!deferred)return;const d=deferred;d.prompt();d.userChoice.then(c=>{busy=!installed&&c&&c.outcome==='accepted';deferred=null;paintGate()})};
  $('copyBtn').onclick=()=>{const done=()=>{$('copyBtn').textContent=t('copied')},ask=()=>prompt(t('copy'),page);
   if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(ask);else ask()};
 }
@@ -301,7 +305,7 @@ $('mf').addEventListener('submit',e=>{e.preventDefault();const o={};new FormData
 function show(d){
  $('go').disabled=false;$('go').textContent=t('go');$('load').hidden=true;
  if(d.error){$('v1').hidden=false;$('v2').hidden=true;$('v3').hidden=true;$('cta').hidden=false;if(d.error!=='net')store.set('scc_pin','');ERR=d.error;$('err').textContent=ERR==='net'?t('net'):srv(ERR);return}
- ERR='';DATA=d;ME=d.id||'';store.set('scc_id',ME);if(LAST)store.set('scc_pin',LAST.pin);$('cta').hidden=true;LASTDAY=dayNow();setupNotify();
+ ERR='';DATA=d;ME=d.id||'';store.set('scc_id',ME);if(LAST)store.set('scc_pin',LAST.pin);$('cta').hidden=true;$('hello').hidden=true;LASTDAY=dayNow();setupNotify();
  if(d.gate){showGate(d);return}
  $('v1').hidden=true;$('reg').hidden=true;$('v3').hidden=true;$('v2').hidden=false;
  $('askReview').hidden=d.ask!=='review';if(d.ask==='review'&&okUrl(d.review))$('revLink').href=d.review;
@@ -342,6 +346,8 @@ function setupNotify(){
  });
 }
 paint();
+// App pehli baar khulne par: "App install ho gaya hai"
+if(standalone&&!store.get('scc_id'))$('hello').hidden=false;
 // Ek baar login ke baad ID aur PIN isi phone mein yaad rehte hain. "Bahar niklein" dabane par hat jaate hain.
 if(standalone&&store.get('scc_id')&&store.get('scc_pin')){
  LAST={id:store.get('scc_id'),pin:store.get('scc_pin'),device:DEVICE};$('pin').value=LAST.pin;$('v1').hidden=true;$('load').hidden=false;
