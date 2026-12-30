@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SCC Updates</title>
 <meta name="theme-color" content="#13242e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,198 +16,304 @@
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#bfe3ee;color:#13242e;font:17px/1.6 'Overpass','Noto Sans Devanagari',system-ui,sans-serif}
-.top{background:#13242e;color:#fbfbf2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.wrap{max-width:1000px;margin:0 auto;padding:24px 16px}
-h1,h3{margin:0;line-height:1.15;font-weight:800}h1{font-size:clamp(26px,5vw,40px)}h3{font-size:19px}
-.card{background:#fff;border:1px solid #cfd9db;border-radius:16px;padding:20px}
+:root{--ink:#13242e;--mut:#4a606c;--line:#d5e0e3;--pink:#c90f74;--sky:#bfe3ee;--ok:#1f7a3a;--warn:#9a4a12}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 'Overpass','Noto Sans Devanagari',system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.top{background:var(--ink);color:#fbfbf2;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{line-height:1.2}.top small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 28px;display:grid;gap:16px}
+.wrap>div:not(.card):not(.cta){display:grid;gap:16px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,6vw,36px);line-height:1.25;font-weight:800}h2{font-size:20px;line-height:1.35}h3{font-size:20px;line-height:1.3}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(19,36,46,.12)}
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-input{width:100%;font:inherit;font-size:16px;border:1.5px solid #cfd9db;border-radius:10px;padding:10px 12px;min-height:48px}
-button{font:inherit;font-weight:700;font-size:16px;border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;border:1.5px solid #13242e;background:transparent;color:inherit}
-.pri{background:#d6127e;border-color:#d6127e;color:#fff;width:100%;margin-top:16px}
-.err{color:#d6127e;font-weight:700;min-height:1.6em;margin-top:8px}
-.note{font-size:14px;color:#3f5561}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
-.job{background:#fff;border:1px solid #cfd9db;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.badge{align-self:flex-start;font-size:13px;font-weight:800;border-radius:6px;padding:3px 9px;color:#fff;background:#1f7a3a}
-.soon{background:#a8551b}.wait{background:#3f5561}
-.why{background:#e7f7dc;border-radius:10px;padding:8px 10px;font-size:15px}
-.last{margin-top:auto;border-top:1px solid #cfd9db;padding-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.last b{color:#d6127e;font-size:18px}
-details{margin-top:16px;background:#fff;border:1px dashed #a8551b;border-radius:14px;padding:12px 16px}
-summary{cursor:pointer;font-weight:700;color:#a8551b}
-.cta{margin-top:16px;background:#13242e;color:#fbfbf2;border-radius:14px;padding:14px 18px}
-a{color:#d6127e}
-[hidden]{display:none!important}
-.inst{margin-top:16px;background:#fff;border:2px solid #13242e;border-radius:14px;padding:14px 16px}
-.inst button{margin-top:8px}
-.lnkbtn{display:block;text-align:center;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin-top:10px}
+input,select{width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1.5px solid #9fb2ba;border-radius:12px;padding:10px 12px;min-height:50px}
+button,.btn{font:inherit;font-weight:700;font-size:16px;border-radius:12px;min-height:48px;padding:11px 18px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.3}
+.pri{background:var(--pink);border-color:var(--pink);color:#fff}.full{width:100%;margin-top:14px}
+:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+.err{color:#b00d5f;font-weight:700;margin-top:10px}.err:empty{display:none}
+.note{font-size:15px;color:var(--mut)}
+a{color:var(--pink)}[hidden]{display:none!important}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:2px;flex:none}
+.lang button{border:0;min-height:40px;padding:4px 13px;border-radius:999px;font-size:14px}
+.lang button[aria-pressed=true]{background:#fbfbf2;color:var(--ink)}
+.lang.big{display:flex;margin-top:0;border-color:#9fb2ba}.lang.big button{flex:1;min-height:44px;font-size:16px}.lang.big button[aria-pressed=true]{background:var(--ink);color:#fff}
+.linkbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef6f8;border-radius:12px;padding:12px;margin-top:10px}
+.linkbox code{flex:1 1 210px;font:700 16px/1.4 'Overpass',system-ui,sans-serif;overflow-wrap:anywhere}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps li:before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.steps svg{display:block;width:100%;max-width:310px;height:auto;margin-top:8px}
+.seg{display:flex;gap:8px;margin-top:12px}.seg button{flex:1}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{background:var(--ink);color:#fbfbf2;border-radius:18px;padding:20px 18px}.hero .note{color:#c4d5dc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px;font-size:15px}
+.miss{border:2px solid #f0a202}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:14px}
+.job{display:grid;gap:12px}
+.jt{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-size:14px;font-weight:800;border-radius:8px;padding:3px 10px;color:#fff;background:var(--ok)}.soon{background:var(--warn)}.wait{background:var(--mut)}
+.days{font-weight:800;color:var(--pink);font-size:16px}
+dl{margin:0;display:grid;grid-template-columns:minmax(96px,34%) 1fr;font-size:16px}
+dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--mut);font-size:15px;padding-right:10px}dd{font-weight:600}
+.why{background:#e7f7dc;border-radius:12px;padding:9px 12px;font-size:16px}.why.p{background:#fff1d6}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1 1 150px}
+details summary{cursor:pointer;font-weight:700;min-height:32px}details ul{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.cta{background:var(--ink);color:#fbfbf2;border-radius:18px;padding:18px}.cta a{color:#fbfbf2}
 </style>
 </head>
 <body>
-<div class="top"><b>SCC Updates · Sahil Cyber Cafe</b><button id="out" hidden style="color:#fbfbf2;border-color:#fbfbf2;min-height:40px">बाहर निकलें</button></div>
+<div class="top"><b>SCC Updates<small>Sahil Cyber Cafe</small></b>
+ <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button></div></div>
 <div class="wrap">
  <div id="v1">
-  <h1>आपकी नौकरियाँ, सिर्फ आपके लिए</h1>
-  <p class="note" style="font-size:17px">दुकान से मिली स्टूडेंट ID और PIN डालें। आपकी पढ़ाई और उम्र के हिसाब से आज की सरकारी नौकरियाँ दिखेंगी।</p>
+  <div><h1 data-t="title"></h1><p class="note" style="margin-top:8px;font-size:17px" id="intro"></p></div>
   <div class="card" id="gate" hidden>
-   <b>SCC Updates ऐप फ़ोन में जोड़ें</b>
-   <div style="border:2px solid #e0457b;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:16px;line-height:1.5">
-    <b>Android फ़ोन वाले:</b> यह लिंक सिर्फ़ <b>Google Chrome</b> में खोलें, वहीं "ऐप इंस्टॉल करें" का बटन आएगा।<br>
-    <b>iPhone वाले:</b> यह लिंक <b>Safari</b> में खोलें, नीचे बीच वाला Share बटन (डिब्बा जिसमें ऊपर तीर है) दबाएँ, फिर "Add to Home Screen" चुनें।
-   </div>
-   <p class="note" id="gateTxt" style="margin:6px 0 0"></p>
-   <button class="pri" type="button" id="gateBtn" hidden>ऐप इंस्टॉल करें</button>
-   <a class="pri" id="chromeBtn" hidden style="display:block;text-align:center;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin-top:16px">Chrome में खोलें</a>
-   <p class="note" id="gateMore" hidden style="margin:10px 0 0"></p>
-   <button type="button" id="copyBtn" hidden style="margin-top:12px">लिंक कॉपी करें</button>
-   <p class="note" style="margin:10px 0 0">ऐप जुड़ने के बाद होम स्क्रीन पर SCC Updates आइकन से खोलें और वहीं लॉगिन करें।</p>
+   <h2 data-t="gateH"></h2>
+   <p class="note" style="margin-top:6px" data-t="linkNote"></p>
+   <div class="linkbox"><code>sahilcybercafe.github.io/naukri</code><button type="button" id="copyBtn"></button></div>
+   <div class="seg" role="group"><button type="button" data-os="android">Android</button><button type="button" data-os="ios">iPhone</button></div>
+   <button class="pri full" type="button" id="gateBtn" data-t="install" hidden></button>
+   <a class="btn pri full" id="chromeBtn" data-t="openChrome" hidden></a>
+   <ol class="steps" id="steps"></ol>
+   <p class="note" id="gateMore" style="margin-top:14px"></p>
+   <a class="btn full" id="helpBtn" target="_blank" rel="noopener" data-t="helpWa"></a>
   </div>
   <form class="card" id="f">
-   <label for="sid">स्टूडेंट ID</label><input id="sid" placeholder="जैसे SCC-1001" autocomplete="off">
-   <label for="pin">PIN (4 अंक)</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
-   <p class="err" id="err"></p>
-   <button class="pri" id="go" type="submit">मेरी नौकरियाँ देखें</button>
+   <label for="sid" style="margin-top:0" data-t="sid"></label><input id="sid" placeholder="SCC-1001" autocomplete="off" autocapitalize="characters">
+   <label for="pin" data-t="pin"></label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+   <label data-t="langQ"></label>
+   <div class="lang big" role="group"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button></div>
+   <p class="err" id="err" role="alert"></p>
+   <button class="pri full" id="go" type="submit"></button>
   </form>
  </div>
- <div class="card" id="reg" hidden style="margin-top:16px">
-  <b>ID नहीं है?</b> <a id="regLink" target="_blank" rel="noopener">मुफ़्त रजिस्ट्रेशन फ़ॉर्म भरें</a>
-  <p class="note" style="margin:4px 0 0">फ़ॉर्म भरने के बाद आपकी Student ID और PIN WhatsApp पर आएगा।</p>
+ <div class="card" id="reg" hidden>
+  <b data-t="noId"></b> <a id="regLink" target="_blank" rel="noopener" data-t="regA"></a>
+  <p class="note" style="margin-top:4px" data-t="regN"></p>
  </div>
  <div id="v3" hidden>
-  <div class="card" id="gFollow" hidden>
-   <h3>आगे देखने के लिए हमें फ़ॉलो करें</h3>
-   <p class="note" style="margin:6px 0 12px">SCC Updates मुफ़्त रहे, इसके लिए हमारा WhatsApp Channel और Instagram फ़ॉलो करें।</p>
-   <a class="pri lnkbtn" id="chLink" target="_blank" rel="noopener">WhatsApp Channel जॉइन करें</a>
-   <a class="pri lnkbtn" id="igLink" target="_blank" rel="noopener">Instagram फ़ॉलो करें</a>
-   <button type="button" id="followDone" style="width:100%;margin-top:14px">मैंने फ़ॉलो कर लिया, आगे बढ़ें</button>
-  </div>
-  <div class="card" id="gRefer" hidden>
-   <h3>2 दोस्तों को SCC Updates भेजें</h3>
-   <p class="note" style="margin:6px 0 12px">अपने दोस्तों को भी मुफ़्त सरकारी नौकरी अलर्ट दिलाएँ। नीचे दबाकर WhatsApp पर लिंक भेजें।</p>
-   <a class="pri lnkbtn" id="shareLink" target="_blank" rel="noopener">WhatsApp पर दोस्तों को भेजें</a>
-  </div>
-  <p class="err" id="gErr"></p>
+  <div class="card" id="gFollow" hidden><h2 data-t="folH"></h2><p class="note" style="margin-top:6px" data-t="folN"></p>
+   <a class="btn pri full" id="chLink" target="_blank" rel="noopener" data-t="folC"></a>
+   <a class="btn pri full" id="igLink" target="_blank" rel="noopener" data-t="folI"></a>
+   <button type="button" class="full" id="followDone" data-t="folD"></button></div>
+  <div class="card" id="gRefer" hidden><h2 data-t="refH"></h2><p class="note" style="margin-top:6px" data-t="refN"></p>
+   <a class="btn pri full" id="shareLink" target="_blank" rel="noopener" data-t="refB"></a></div>
+  <p class="err" id="gErr" role="alert"></p>
  </div>
  <div id="v2" hidden>
-  <h1 id="hi"></h1>
-  <p class="note" id="prof"></p>
-  <div class="inst" id="nbox" hidden>
-   <b>नई नौकरी निकलते ही फ़ोन पर सूचना पाएँ</b>
-   <p class="note" id="ntxt" style="margin:4px 0 0">एक बार चालू करें, फिर आपके लायक नई नौकरी की सूचना अपने आप आएगी।</p>
-   <button type="button" id="nbtn">सूचना चालू करें</button>
-  </div>
-  <div class="inst" id="askReview" hidden>
-   <b>हमारी सेवा अच्छी लगी?</b>
-   <p class="note" style="margin:4px 0 8px">Google पर Sahil Cyber Cafe का review देंगे तो हमें खुशी होगी।</p>
-   <a class="pri lnkbtn" id="revLink" target="_blank" rel="noopener" style="display:inline-block;width:auto;margin:0 8px 0 0">Review दें</a>
-   <button type="button" id="revLater">बाद में</button>
-  </div>
-  <div class="grid" id="jobs"></div>
-  <details id="skipbox"><summary>ये नौकरियाँ आपके लिए नहीं हैं (कारण देखें)</summary><ul id="skip"></ul></details>
-  <p class="note">फॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।</p>
+  <div class="hero" style="display:block"><h1 id="hi"></h1><p class="note" id="cnt" style="margin-top:4px;font-size:17px"></p><div class="chips" id="prof"></div></div>
+  <form class="card miss" id="mf" hidden><h2 data-t="misH"></h2><p class="note" style="margin-top:4px" data-t="misN"></p>
+   <div class="two" id="mfields"></div><p class="err" id="mErr" role="alert"></p><button class="pri full" id="mGo" type="submit" data-t="save"></button></form>
+  <div class="card" id="nbox" hidden><b data-t="ntfH"></b><p class="note" id="ntxt" data-t="ntfN"></p><button type="button" class="full" id="nbtn" data-t="ntfB"></button></div>
+  <div class="card" id="askReview" hidden><b data-t="revH"></b><p class="note" data-t="revN"></p>
+   <div class="acts" style="margin-top:12px"><a class="btn pri" id="revLink" target="_blank" rel="noopener" data-t="revB"></a><button type="button" class="btn" id="revLater" data-t="revL"></button></div></div>
+  <div id="jobs" style="display:grid;gap:16px"></div>
+  <details class="card" id="skipbox"><summary id="skipS"></summary><ul id="skip"></ul></details>
+  <p class="note" data-t="warn"></p>
+  <button type="button" id="out" data-t="out"></button>
  </div>
-<div class="cta">
-  <b>फ़ॉर्म भरवाना है? एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe पर।</b><br>
-  WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener" style="color:#fbfbf2">7210010912</a> /
-  <a href="https://wa.me/917377817377" target="_blank" rel="noopener" style="color:#fbfbf2">7377817377</a><br>
-  <span style="font-size:14px;opacity:.85">बड़ वाला चौक, बहादुरगढ़ रोड, near आज़ाद मार्केट, सदर बाज़ार, दिल्ली</span>
- </div>
+ <div class="cta" style="display:block"><b data-t="ctaH"></b><p style="margin-top:8px">WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener">7210010912</a> / <a href="https://wa.me/917377817377" target="_blank" rel="noopener">7377817377</a></p>
+  <p style="font-size:15px;margin-top:6px" data-t="addr"></p></div>
 </div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbz3grdFReUIJ4VXEer8RrA0NCAWNGjxu89HDngEz6jqtStUfc3430wKq7waDRpU61jQDA/exec';
 // OneSignal App ID: account banne ke baad yahan daalein. Khaali ho to suchna wala hissa band rahega.
 const ONESIGNAL_APP_ID='';
+// Dono bhashaon ke shabd. Kuch badalna ho to yahin badlein: [Hindi, English]
+const T={
+title:['आपकी नौकरियाँ, सिर्फ़ आपके लिए','Your jobs, picked for you'],
+introB:['अपनी पढ़ाई और उम्र के हिसाब से सरकारी नौकरियाँ देखें। पहले ऐप फ़ोन में जोड़ें, फिर ऐप खोलकर लॉगिन करें।','See government jobs that match your education and age. First add the app to your phone, then open it and log in.'],
+introA:['दुकान से मिली स्टूडेंट ID और PIN डालें।','Enter the Student ID and PIN you got from the shop.'],
+gateH:['SCC Updates ऐप फ़ोन में जोड़ें','Add the SCC Updates app to your phone'],
+linkNote:['ऐप का लिंक यह है। यह पेज किसी और ब्राउज़र में खोलना हो तो इसे कॉपी करें।','This is the app link. Copy it if you need to open this page in another browser.'],
+copy:['लिंक कॉपी करें','Copy link'],copied:['कॉपी हो गया','Copied'],
+install:['ऐप इंस्टॉल करें','Install app'],openChrome:['Chrome में खोलें','Open in Chrome'],
+helpWa:['नहीं हो रहा? WhatsApp पर मदद लें','Stuck? Get help on WhatsApp'],
+sid:['स्टूडेंट ID','Student ID'],pin:['PIN (4 अंक)','PIN (4 digits)'],langQ:['जानकारी किस भाषा में चाहिए?','Which language do you want?'],
+go:['मेरी नौकरियाँ देखें','See my jobs'],going:['खोल रहे हैं...','Opening...'],
+noId:['ID नहीं है?','Don\'t have an ID?'],regA:['मुफ़्त रजिस्ट्रेशन फ़ॉर्म भरें','Fill the free registration form'],regN:['फ़ॉर्म भरने के बाद आपकी ID और PIN WhatsApp पर आएगा।','Your ID and PIN will come on WhatsApp after you fill the form.'],
+folH:['आगे देखने के लिए हमें फ़ॉलो करें','Follow us to continue'],folN:['SCC Updates मुफ़्त रहे, इसके लिए हमारा WhatsApp Channel और Instagram फ़ॉलो करें।','Follow our WhatsApp Channel and Instagram to help keep SCC Updates free.'],folC:['WhatsApp Channel जॉइन करें','Join WhatsApp Channel'],folI:['Instagram फ़ॉलो करें','Follow on Instagram'],folD:['मैंने फ़ॉलो कर लिया, आगे बढ़ें','I have followed, continue'],
+refH:['2 दोस्तों को SCC Updates भेजें','Send SCC Updates to 2 friends'],refN:['अपने दोस्तों को भी मुफ़्त सरकारी नौकरी अलर्ट दिलाएँ।','Help your friends get free government job alerts too.'],refB:['WhatsApp पर दोस्तों को भेजें','Share on WhatsApp'],
+misH:['आपकी कुछ जानकारी बाकी है','Some of your details are missing'],misN:['सही भरें, ताकि हम आपके लायक नौकरियाँ ठीक से दिखा सकें।','Fill these correctly so we can show the right jobs for you.'],save:['जानकारी सेव करें','Save details'],saving:['सेव हो रहा है...','Saving...'],choose:['चुनें','Choose'],fillOne:['कम से कम एक जानकारी भरें।','Fill at least one detail.'],
+ntfH:['नई नौकरी निकलते ही फ़ोन पर सूचना पाएँ','Get a phone alert for every new job'],ntfN:['एक बार चालू करें, फिर सूचना अपने आप आएगी।','Turn it on once and alerts will come on their own.'],ntfB:['सूचना चालू करें','Turn on alerts'],ntfOff:['सूचना बंद है। फ़ोन की सेटिंग में इस ऐप की Notifications चालू करें।','Alerts are off. Turn on Notifications for this app in your phone settings.'],ntfOn:['सूचना चालू हो गई।','Alerts are on.'],
+revH:['हमारी सेवा अच्छी लगी?','Did you like our service?'],revN:['Google पर Sahil Cyber Cafe का रिव्यू देंगे तो हमें खुशी होगी।','We would be glad if you review Sahil Cyber Cafe on Google.'],revB:['रिव्यू दें','Write a review'],revL:['बाद में','Later'],
+warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त आधिकारिक वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],out:['बाहर निकलें','Log out'],
+ctaH:['एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe पर भरवाएँ।','Get admission, registration and government forms filled at Sahil Cyber Cafe.'],
+addr:['3204, बड़ वाला चौक, बहादुरगढ़ रोड, आज़ाद मार्केट के पास, सदर बाज़ार, दिल्ली','3204, Bar Wala Chowk, Bahadurgarh Road, Near Azad Market, Sadar Bazar, Delhi'],
+open:['फ़ॉर्म खुला है','Form open'],soon:['जल्द खुलेगा','Opening soon'],need:['जानकारी चाहिए','Details needed'],
+none:['आज आपके लिए कोई नौकरी नहीं है। आपके लायक नौकरी निकलते ही यहाँ दिखेगी।','No jobs for you today. A matching job will show here as soon as it opens.'],
+kedu:['पढ़ाई','Education'],kpct:['न्यूनतम अंक','Minimum marks'],kage:['उम्र सीमा','Age limit'],ktot:['कुल पद','Total posts'],kst:['राज्य','State'],kstart:['फ़ॉर्म शुरू','Form starts'],klast:['आख़िरी तारीख','Last date'],kfee:['फ़ीस','Fees'],ksal:['सैलरी','Salary'],ksel:['चयन','Selection'],knote:['ख़ास बात','Good to know'],
+regular:['रेगुलर डिग्री ज़रूरी','regular degree only'],allIndia:['सभी राज्य','All states'],site:['आधिकारिक वेबसाइट','Official website'],apply:['फ़ॉर्म भरवाएँ','Get form filled'],
+net:['अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।','Could not open the portal. Check your internet and try again.']};
+const EDU={'8th':'8वीं','10th':'10वीं','12th':'12वीं','Graduate':'ग्रेजुएट','Post Graduate':'पोस्ट ग्रेजुएट'};
+const STATE={'Delhi':'दिल्ली','Uttar Pradesh':'उत्तर प्रदेश','Haryana':'हरियाणा','Rajasthan':'राजस्थान','Uttarakhand':'उत्तराखंड','Other':'अन्य'};
+const CAT={'General':'सामान्य'},MODE={'Regular':'रेगुलर','Distance/Open':'डिस्टेंस / ओपन (SOL, IGNOU)'};
+const MON={Jan:'जनवरी',Feb:'फ़रवरी',Mar:'मार्च',Apr:'अप्रैल',May:'मई',Jun:'जून',Jul:'जुलाई',Aug:'अगस्त',Sep:'सितंबर',Oct:'अक्टूबर',Nov:'नवंबर',Dec:'दिसंबर'};
+// Server ke message (Roman) ko chuni hui bhasha mein badalta hai.
+const SRV=[
+[/^Login sirf/,'लॉगिन सिर्फ़ SCC Updates ऐप से होता है। होम स्क्रीन के आइकन से खोलें।','Log in only from the SCC Updates app. Open it from the home screen icon.'],
+[/^Bahut baar/,'कई बार ग़लत PIN डाला गया। 10 मिनट बाद फिर कोशिश करें।','Too many wrong PINs. Try again after 10 minutes.'],
+[/^Student ID ya PIN/,'ID या PIN मेल नहीं खाता। दोबारा देखें या दुकान से पूछें।','The ID or PIN does not match. Check again or ask the shop.'],
+[/^Ye ID pehle se/,'यह ID किसी और फ़ोन पर चल रही है। नया फ़ोन लिया है तो Sahil Cyber Cafe से रीसेट करवाएँ।','This ID is in use on another phone. If you changed your phone, ask Sahil Cyber Cafe to reset it.'],
+[/^Aapne is tarah/,'आपने इस तरह की नौकरी नहीं चुनी।','You did not choose this type of job.'],
+[/^Iske liye kam se kam (.+) chahiye/,m=>'इसके लिए कम से कम '+(EDU[m[1]]||m[1])+' चाहिए।',m=>'You need at least '+m[1]+'.'],
+[/^Distance ya Open/,'डिस्टेंस या ओपन (SOL, IGNOU) वाली डिग्री मान्य नहीं है।','Distance or open degrees (SOL, IGNOU) are not accepted.'],
+[/^Aapke rajya/,'आपके राज्य में इसका कोई पद नहीं है।','There are no posts in your state.'],
+[/^Umar kam hai: (\d+) saal, kam se kam (\d+)/,m=>'उम्र कम है: '+m[1]+' साल, कम से कम '+m[2]+' चाहिए।',m=>'You are '+m[1]+'. The minimum age is '+m[2]+'.'],
+[/^Umar (\d+) saal hai, seema (\d+)/,m=>'आपकी उम्र '+m[1]+' साल है, सीमा '+m[2]+' साल तक है।',m=>'You are '+m[1]+'. The age limit is '+m[2]+'.'],
+[/^Aapki janm tithi/,'आपकी जन्म तिथि हमारे पास नहीं है।','We do not have your date of birth.'],
+[/^Graduation mein ([\d.]+)% chahiye\. Aapke/,m=>'ग्रेजुएशन में '+m[1]+'% चाहिए। आपके अंक हमारे पास नहीं हैं।',m=>'You need '+m[1]+'% in graduation. We do not have your marks.'],
+[/^Graduation mein ([\d.]+)% chahiye, aapke ([\d.]+)%/,m=>'ग्रेजुएशन में '+m[1]+'% चाहिए, आपके '+m[2]+'% हैं।',m=>'You need '+m[1]+'% in graduation. You have '+m[2]+'%.'],
+[/^Jaankari sahi nahi/,'जानकारी सही नहीं है। एक बार जाँच लें।','Some details are not valid. Please check them.']];
 const $=i=>document.getElementById(i);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get('scc_lang')==='en'?1:0;
+const t=k=>T[k][L],hi=(m,v)=>L?v:(m[v]||v);
+const srv=s=>{s=String(s||'');for(const r of SRV){const m=s.match(r[0]);if(m){const o=r[L+1];return typeof o==='function'?o(m):o}}return s};
+const day=s=>L?s:String(s||'').replace(/[A-Z][a-z]{2}/,m=>MON[m]||m);
 let DEVICE=store.get('scc_device');
 if(!DEVICE){DEVICE=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('');store.set('scc_device',DEVICE)}
 if(store.get('scc_id'))$('sid').value=store.get('scc_id');
-let ME='',LAST=null,LASTDAY='';
+let ME='',LAST=null,LASTDAY='',DATA=null,ERR='';
 const okUrl=u=>/^https:\/\/[a-z0-9.-]+\//i.test(u||'');
 const dayNow=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-fetch(API,{method:'POST',body:JSON.stringify({action:'info'})}).then(r=>r.json()).then(d=>{
- if(d&&/^https:\/\/docs\.google\.com\/forms\//.test(d.formUrl||'')){$('regLink').href=d.formUrl;$('reg').hidden=false}}).catch(()=>{});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(d){
- $('go').disabled=false;$('go').textContent='मेरी नौकरियाँ देखें';
- if(d.error){$('err').textContent=d.error;return}
- ME=d.id||'';store.set('scc_id',ME);LASTDAY=dayNow();setupNotify();
- if(d.gate){showGate(d);return}
- $('v1').hidden=true;$('reg').hidden=true;$('v3').hidden=true;$('v2').hidden=false;$('out').hidden=false;
- $('askReview').hidden=d.ask!=='review';if(d.ask==='review'&&okUrl(d.review))$('revLink').href=d.review;
- $('hi').textContent='नमस्ते '+d.name.split(' ')[0]+' जी';
- $('prof').textContent=[d.edu,d.cat,d.state,'जानकारी '+d.updated+' की'].filter(Boolean).join(' · ');
- $('jobs').innerHTML=d.yes.length?d.yes.map(j=>{
-  const b=j.pending?['wait','जानकारी चाहिए']:j.soon?['soon','जल्द खुलेगी']:['','फॉर्म खुला है'];
-  const why=j.pending||(j.age!=null?'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।':'आपकी पढ़ाई इसमें मेल खाती है।');
-  return '<div class="job"><span class="badge '+b[0]+'">'+b[1]+'</span><div class="note">'+esc(j.org)+'</div><h3>'+esc(j.post)+'</h3>'+
-   (j.total?'<div>कुल पद: <b>'+esc(j.total)+'</b></div>':'')+(j.soon&&j.start?'<div>फॉर्म शुरू: <b>'+esc(j.start)+'</b></div>':'')+
-   (j.note?'<div class="note">'+esc(j.note)+'</div>':'')+'<div class="why">'+esc(why)+'</div>'+
-   '<div class="last"><div><span class="note">आख़िरी तारीख </span><b>'+esc(j.last)+'</b>'+(j.days!=null?'<div class="note">'+(j.days===0?'आज आख़िरी दिन':j.days+' दिन बाकी')+'</div>':'')+'</div>'+
-   (/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(j.site)?'<a href="https://'+esc(j.site)+'" target="_blank" rel="noopener">'+esc(j.site)+'</a>':'')+'</div></div>'}).join('')
-  :'<div class="card">आज आपके लिए कोई नई नौकरी नहीं है। आपके लायक नौकरी निकलते ही यहाँ दिखेगी।</div>';
- $('skipbox').hidden=!d.no.length;
- $('skip').innerHTML=d.no.map(n=>'<li><b>'+esc(n.org)+', '+esc(n.post)+':</b> '+esc(n.why)+'</li>').join('');
-}
-$('f').addEventListener('submit',e=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;$('go').textContent='खोल रहे हैं...';
- fetch(API,{method:'POST',body:JSON.stringify((LAST={id:$('sid').value,pin:$('pin').value,device:DEVICE}))}).then(r=>r.json()).then(show).catch(()=>show({error:'अभी पोर्टल नहीं खुल पाया। इंटरनेट देखकर थोड़ी देर बाद कोशिश करें।'}))});
 function post(o){return fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json())}
+post({action:'info'}).then(d=>{if(d&&/^https:\/\/docs\.google\.com\/forms\//.test(d.formUrl||'')){$('regLink').href=d.formUrl;$('reg').hidden=!$('v2').hidden||!$('v3').hidden}}).catch(()=>{});
+
+const standalone=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
+const ua=navigator.userAgent,android=/android/i.test(ua);
+const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const page=location.href.split(/[?#]/)[0];
+let OS=ios?'ios':'android',deferred=null,installed=false,slow=false;
+
+function setLang(n){L=n;store.set('scc_lang',n?'en':'hi');paint()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang==='en'?1:0));
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{OS=b.dataset.os;paintGate()});
+function paint(){
+ document.documentElement.lang=L?'en':'hi';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.lang==='en')===!!L)));
+ $('intro').textContent=t(standalone?'introA':'introB');$('go').textContent=t('go');$('copyBtn').textContent=t('copy');
+ $('err').textContent=ERR==='net'?t('net'):srv(ERR);
+ if(!standalone)paintGate();
+ if(DATA&&!DATA.gate){const keep={};document.querySelectorAll('#mfields [name]').forEach(e=>keep[e.name]=e.value);render(DATA);for(const k in keep){const e=document.querySelector('#mfields [name="'+k+'"]');if(e)e.value=keep[k]}}
+}
+
+/* ---------- App jodne ka tareeka ---------- */
+// Safari ki patti ka chhota chitra. which: menu (iOS 27), more (iOS 26), share (purana)
+function bar(which){
+ const box='<rect x="1" y="1" width="298" height="58" rx="14" fill="#eef6f8" stroke="#d5e0e3"/>',ink='stroke="#13242e" stroke-width="2.4" stroke-linecap="round" fill="none"';
+ const ring=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="19" fill="#fde3f0" stroke="#c90f74" stroke-width="3"/>';
+ const back='<path d="M31 22l-8 8 8 8" '+ink+'/>',tx=(x)=>'<text x="'+x+'" y="35" font-size="13" font-weight="700" fill="#13242e" text-anchor="middle">github.io</text>';
+ const pill='<rect x="56" y="11" width="184" height="38" rx="19" fill="#fff" stroke="#9fb2ba"/>';
+ let g;
+ if(which==='menu')g=back+pill+ring(78,30)+'<path d="M70 24h16M70 30h16M70 36h10" '+ink+'/>'+tx(155)+'<rect x="262" y="22" width="13" height="13" rx="3" '+ink+'/><path d="M267 18h12v13" '+ink+'/>';
+ else if(which==='more')g=back+pill+tx(148)+ring(270,30)+'<g fill="#13242e"><circle cx="262" cy="30" r="2.6"/><circle cx="270" cy="30" r="2.6"/><circle cx="278" cy="30" r="2.6"/></g>';
+ else g=back+'<path d="M82 22l8 8-8 8" '+ink+'/>'+ring(150,30)+'<path d="M144 28h-3v12h18V28h-3M150 34V19M145 23l5-5 5 5" '+ink+'/><path d="M208 22h16v17h-16zM256 26h13v13h-13z" '+ink+'/>';
+ return '<svg viewBox="0 0 300 60" aria-hidden="true">'+box+g+'</svg>';
+}
+function paintGate(){
+ document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===OS)));
+ const samsung=/SamsungBrowser/i.test(ua);
+ const other=/EdgA|OPR|Opera|Firefox|MiuiBrowser|UCBrowser|YaBrowser|Vivaldi|DuckDuckGo|HeyTap|VivoBrowser|; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
+ const chrome=android&&/Chrome\//.test(ua)&&!samsung&&!other;
+ const safari=ios&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+ const x=(h,e)=>L?e:h;let S=[],more='';
+ const last=x('अब होम स्क्रीन पर <b>SCC Updates</b> का आइकन खोलें और वहीं ID और PIN डालें।','Now open the <b>SCC Updates</b> icon on your home screen and enter your ID and PIN there.');
+ $('gateBtn').hidden=!(OS==='android'&&deferred);
+ const needChrome=OS==='android'&&android&&!deferred&&!installed&&(!chrome||slow);
+ $('chromeBtn').hidden=!needChrome;
+ if(needChrome)$('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
+ if(OS==='ios'){
+  const v=+((ua.match(/Version\/(\d+)/)||[])[1]||27);
+  if(!safari)S.push(x('ऊपर का लिंक कॉपी करें और <b>Safari</b> में खोलें।','Copy the link above and open it in <b>Safari</b>.'));
+  if(v>=27)S.push(x('वेब पते के बाईं तरफ़ <b>तीन लाइन (≡)</b> का बटन दबाएँ।','Tap the <b>three lines (≡)</b> on the left of the web address.')+bar('menu'),x('<b>Share</b> दबाएँ।','Tap <b>Share</b>.'));
+  else if(v===26)S.push(x('वेब पते के पास <b>तीन बिंदु (•••)</b> दबाएँ।','Tap the <b>three dots (•••)</b> next to the web address.')+bar('more'),x('<b>Share</b> दबाएँ।','Tap <b>Share</b>.'));
+  else S.push(x('<b>Share</b> बटन दबाएँ (डिब्बा जिसमें ऊपर तीर है)।','Tap the <b>Share</b> button (a box with an up arrow).')+bar('share'));
+  S.push(x('<b>Add to Home Screen</b> चुनें। न दिखे तो पहले <b>View More</b> दबाएँ या नीचे खिसकाएँ।','Choose <b>Add to Home Screen</b>. If you cannot see it, tap <b>View More</b> or scroll down.'),x('ऊपर <b>Add</b> दबाएँ।','Tap <b>Add</b> at the top.'),last);
+  if(v>=26)more=x('आपके Safari में Share बटन (डिब्बा जिसमें ऊपर तीर है) सीधे दिख रहा हो तो वही दबाएँ और अगला चरण करें।','If you can already see the Share button (a box with an up arrow), tap it and go to the next step.');
+ }else if(deferred){S=[x('ऊपर <b>ऐप इंस्टॉल करें</b> दबाएँ।','Tap <b>Install app</b> above.'),x('खुलने वाले डिब्बे में <b>Install</b> दबाएँ।','Tap <b>Install</b> in the box that opens.'),last]}
+ else if(installed)S=[last];
+ else{
+  if(!chrome)S.push(android?x('ऊपर <b>Chrome में खोलें</b> दबाएँ।','Tap <b>Open in Chrome</b> above.'):x('यही लिंक अपने फ़ोन के <b>Google Chrome</b> में खोलें।','Open this link in <b>Google Chrome</b> on your phone.'));
+  S.push(x('<b>ऐप इंस्टॉल करें</b> बटन आए तो वही दबाएँ। न आए तो ऊपर <b>तीन बिंदु (⋮)</b> दबाएँ।','If you see an <b>Install app</b> button, tap it. If not, tap the <b>three dots (⋮)</b> at the top.'),x('<b>Add to Home screen</b> या <b>Install app</b> चुनें।','Choose <b>Add to Home screen</b> or <b>Install app</b>.'),last);
+ }
+ $('steps').innerHTML=S.map(i=>'<li><div>'+i+'</div></li>').join('');$('gateMore').textContent=more;$('gateMore').hidden=!more;
+ $('helpBtn').href='https://wa.me/917210010912?text='+encodeURIComponent('SCC Updates app phone mein nahi jud raha, madad chahiye. Phone: '+(OS==='ios'?'iPhone':'Android'));
+}
+if(!standalone){
+ $('f').hidden=true;$('gate').hidden=false;
+ if(android)setTimeout(()=>{slow=true;if(!deferred)paintGate()},3000);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;paintGate()});
+ addEventListener('appinstalled',()=>{installed=true;deferred=null;paintGate()});
+ $('gateBtn').onclick=()=>{if(!deferred)return;const d=deferred;d.prompt();d.userChoice.then(c=>{installed=c&&c.outcome==='accepted';deferred=null;paintGate()})};
+ $('copyBtn').onclick=()=>{const done=()=>{$('copyBtn').textContent=t('copied')},ask=()=>prompt(t('copy'),page);
+  if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(ask);else ask()};
+}
+
+/* ---------- Naukriyan ---------- */
+function ageText(j){const y=L?' years':' साल';if(j.minAge&&j.maxAge)return j.minAge+(L?' to ':' से ')+j.maxAge+y+(j.relax?(L?' (includes '+j.relax+' years category relaxation)':' ('+j.relax+' साल की छूट जोड़कर)'):'');return ''}
+function jobCard(j){
+ const b=j.pending?['wait','need']:j.soon?['soon','soon']:['','open'];
+ const left=j.days==null?'':j.days===0?(L?'Last day today':'आज आख़िरी दिन'):L?j.days+(j.days===1?' day left':' days left'):j.days+' दिन बाकी';
+ const st=j.states?(j.states==='Sabhi'?t('allIndia'):j.states.split(',').map(s=>hi(STATE,s.trim())).join(', ')):'';
+ const rows=[['kedu',j.edu?hi(EDU,j.edu)+(j.regular?', '+t('regular'):''):''],['kpct',j.pct?j.pct+'%':''],['kage',ageText(j)],['ktot',j.total],['kst',st],['kstart',day(j.start)],['klast',day(j.last)],['kfee',j.fee],['ksal',j.salary],['ksel',j.selection],['knote',j.note]].filter(r=>r[1]);
+ const why=j.pending?srv(j.pending):j.age!=null?(L?'Your education and age ('+j.age+') match this job.':'आपकी पढ़ाई और उम्र ('+j.age+' साल) इसमें मेल खाती है।'):(L?'Your education matches this job.':'आपकी पढ़ाई इसमें मेल खाती है।');
+ const wa='https://wa.me/917210010912?text='+encodeURIComponent('Mujhe ye form bharwana hai: '+j.org+', '+j.post+'. Student ID: '+ME);
+ return '<article class="card job"><div class="jt"><span class="badge '+b[0]+'">'+t(b[1])+'</span><span class="days">'+esc(left)+'</span></div><div><h3>'+esc(j.post)+'</h3><p class="note">'+esc(j.org)+'</p></div>'+
+  '<p class="why'+(j.pending?' p':'')+'">'+esc(why)+'</p><dl>'+rows.map(r=>'<dt>'+t(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><div class="acts"><a class="btn pri" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t('apply')+'</a>'+
+  (/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(j.site)?'<a class="btn" href="https://'+esc(j.site)+'" target="_blank" rel="noopener">'+t('site')+'</a>':'')+'</div></article>';
+}
+function render(d){
+ const n=d.yes.length,first=String(d.name||'').trim().split(/\s+/)[0].replace(/^[a-z]/,c=>c.toUpperCase());
+ $('hi').textContent=L?'Hello '+first:'नमस्ते '+first+' जी';
+ $('cnt').textContent=L?(n?n+(n===1?' job matches you':' jobs match you'):'No matching jobs today'):(n?'आपके लायक '+n+(n===1?' नौकरी':' नौकरियाँ'):'आज कोई मेल खाती नौकरी नहीं');
+ $('prof').innerHTML=[ME,d.edu&&hi(EDU,d.edu),d.cat&&hi(CAT,d.cat),d.state&&hi(STATE,d.state),(L?'Updated ':'अपडेट ')+day(d.updated)].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('');
+ $('jobs').innerHTML=n?d.yes.map(jobCard).join(''):'<div class="card">'+t('none')+'</div>';
+ $('skipbox').hidden=!d.no.length;$('skipS').textContent=(L?'Jobs that do not match you (':'जो नौकरियाँ आपके लिए नहीं हैं (')+d.no.length+')';
+ $('skip').innerHTML=d.no.map(x=>'<li><b>'+esc(x.org)+', '+esc(x.post)+':</b> '+esc(srv(x.why))+'</li>').join('');
+ const miss=(d.missing||[]).filter(k=>FIELDS[k]);$('mf').hidden=!miss.length;$('mfields').innerHTML=miss.map(field).join('');
+}
+// Sirf khaali jaankari poochi jaati hai. Pehle se bhari jaankari student nahi badal sakta.
+const FIELDS={mobile:['मोबाइल नंबर (WhatsApp)','Mobile number (WhatsApp)','tel'],dob:['जन्म तिथि','Date of birth','date'],cat:['श्रेणी','Category',['General','EWS','OBC','SC','ST'],CAT],state:['राज्य','State',Object.keys(STATE),STATE],edu:['सबसे ऊँची पढ़ाई','Highest education',Object.keys(EDU),EDU],p10:['10वीं में %','10th percentage','num'],p12:['12वीं में %','12th percentage','num'],pct:['ग्रेजुएशन में %','Graduation percentage','num'],mode:['ग्रेजुएशन कैसे की','Graduation mode',Object.keys(MODE),MODE]};
+function field(k){const f=FIELDS[k],id='m_'+k,l='<label for="'+id+'">'+f[L]+'</label>';let c;
+ if(Array.isArray(f[2]))c='<select id="'+id+'" name="'+k+'"><option value="">'+t('choose')+'</option>'+f[2].map(o=>'<option value="'+o+'">'+hi(f[3],o)+'</option>').join('')+'</select>';
+ else if(f[2]==='date')c='<input id="'+id+'" name="'+k+'" type="date" min="1955-01-01" max="'+dayNow()+'">';
+ else if(f[2]==='tel')c='<input id="'+id+'" name="'+k+'" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits">';
+ else c='<input id="'+id+'" name="'+k+'" type="number" inputmode="decimal" min="30" max="100" step="0.01">';
+ return '<div>'+l+c+'</div>'}
+$('mf').addEventListener('submit',e=>{e.preventDefault();const o={};new FormData($('mf')).forEach((v,k)=>{if(String(v).trim())o[k]=String(v).trim()});
+ if(!Object.keys(o).length){$('mErr').textContent=t('fillOne');return}
+ $('mErr').textContent='';$('mGo').disabled=true;$('mGo').textContent=t('saving');
+ post(Object.assign({},LAST,{action:'profile',data:o})).then(r=>{if(r.error){$('mErr').textContent=srv(r.error);return}return post(LAST).then(show)}).catch(()=>{$('mErr').textContent=t('net')}).finally(()=>{$('mGo').disabled=false;$('mGo').textContent=t('save')})});
+
+function show(d){
+ $('go').disabled=false;$('go').textContent=t('go');
+ if(d.error){ERR=d.error;$('err').textContent=ERR==='net'?t('net'):srv(ERR);return}
+ ERR='';DATA=d;ME=d.id||'';store.set('scc_id',ME);LASTDAY=dayNow();setupNotify();
+ if(d.gate){showGate(d);return}
+ $('v1').hidden=true;$('reg').hidden=true;$('v3').hidden=true;$('v2').hidden=false;
+ $('askReview').hidden=d.ask!=='review';if(d.ask==='review'&&okUrl(d.review))$('revLink').href=d.review;
+ render(d);
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();ERR='';$('err').textContent='';$('go').disabled=true;$('go').textContent=t('going');
+ post((LAST={id:$('sid').value,pin:$('pin').value,device:DEVICE})).then(d=>{show(d);if(!d.error)scrollTo(0,0)}).catch(()=>show({error:'net'}))});
 function relogin(){if(!LAST)return;post(LAST).then(show).catch(()=>{})}
 function showGate(d){
- $('v1').hidden=true;$('reg').hidden=true;$('v2').hidden=true;$('v3').hidden=false;$('out').hidden=false;$('gErr').textContent='';
+ $('v1').hidden=true;$('reg').hidden=true;$('v2').hidden=true;$('v3').hidden=false;$('gErr').textContent='';
  $('gFollow').hidden=d.gate!=='follow';$('gRefer').hidden=d.gate!=='refer';
  if(d.gate==='follow'){if(okUrl(d.channel))$('chLink').href=d.channel;if(okUrl(d.insta))$('igLink').href=d.insta}
  if(d.gate==='refer'&&okUrl(d.refUrl))$('shareLink').href='https://wa.me/?text='+encodeURIComponent('Muft sarkari naukri alert! Sahil Cyber Cafe ke SCC Updates app mein apni padhai ke hisaab se sarkari naukriyan dekho. Ye form bharo, ID aur PIN WhatsApp par aayega: '+d.refUrl);
 }
-function doUnlock(step){if(!LAST)return Promise.resolve();return post(Object.assign({},LAST,{action:'unlock',step:step})).then(r=>{if(r.error)$('gErr').textContent=r.error;return r}).catch(()=>{$('gErr').textContent='अभी नहीं हो पाया, फिर कोशिश करें।'})}
+function doUnlock(step){if(!LAST)return Promise.resolve();return post(Object.assign({},LAST,{action:'unlock',step:step})).then(r=>{if(r.error)$('gErr').textContent=srv(r.error);return r}).catch(()=>{$('gErr').textContent=t('net')})}
 $('followDone').onclick=()=>{$('followDone').disabled=true;doUnlock('follow').then(()=>{$('followDone').disabled=false;relogin()})};
 $('shareLink').addEventListener('click',()=>{setTimeout(()=>doUnlock('refer').then(relogin),1500)});
 $('revLink').addEventListener('click',()=>{$('askReview').hidden=true;doUnlock('review')});
 $('revLater').onclick=()=>{$('askReview').hidden=true;doUnlock('review')};
 // App pichhe se wapas aaye aur din badal gaya ho to dobara ginti
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LAST&&LASTDAY&&LASTDAY!==dayNow())relogin()});
-$('out').onclick=()=>{LAST=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('out').hidden=true;$('pin').value='';if($('regLink').href)$('reg').hidden=false};
-// Home screen par app jodne ka tareeka
+$('out').onclick=()=>{LAST=null;DATA=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('pin').value='';if($('regLink').href)$('reg').hidden=false;scrollTo(0,0)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
-const standalone=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let deferred=null;
-// Login sirf home screen wale ऐप se: browser mein sirf install ka tareeka dikhta hai.
-if(!standalone){
- $('f').hidden=true;$('gate').hidden=false;
- const ua=navigator.userAgent, android=/android/i.test(ua);
- const samsung=/SamsungBrowser/i.test(ua);
- const otherAndroid=/EdgA|OPR|Opera|Firefox|MiuiBrowser|UCBrowser|YaBrowser|Vivaldi|DuckDuckGo|HeyTap|VivoBrowser|; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
- const androidChrome=android&&/Chrome\//.test(ua)&&!samsung&&!otherAndroid;
- const iosSafari=ios&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
- const page=location.href.split('#')[0];
- const more=t=>{$('gateMore').hidden=false;$('gateMore').textContent=t};
- if(ios&&iosSafari){
-  $('gateTxt').textContent='Safari में नीचे Share बटन (□↑) दबाएँ, फिर "Add to Home Screen" चुनें, फिर Add दबाएँ।';
- }else if(ios){
-  $('gateTxt').textContent='ऐप सिर्फ Safari से जुड़ता है। नीचे से लिंक कॉपी करें, Safari खोलकर लिंक डालें, फिर Share (□↑) > "Add to Home Screen" चुनें।';
-  $('copyBtn').hidden=false;
- }else if(android&&!androidChrome){
-  $('gateTxt').textContent='ये ब्राउज़र ऐप नहीं जोड़ पाता। नीचे का बटन दबाकर यही पेज Chrome में खोलें, फिर वहाँ "ऐप इंस्टॉल करें" दबाएँ।';
-  $('chromeBtn').hidden=false;
-  $('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
-  if(samsung)more('Samsung Internet में भी जोड़ सकते हैं: नीचे मेनू (☰) दबाएँ, फिर "Add page to" > "Home screen" चुनें।');
-  else more('Chrome न खुले तो लिंक कॉपी करके Chrome में खोलें।');
-  $('copyBtn').hidden=false;
- }else{
-  $('gateTxt').textContent='Chrome में ऊपर तीन बिंदु (⋮) दबाएँ, फिर "Add to Home screen" या "Install app" चुनें।';
-  // Kuch phone ke browser Chrome jaise dikhte hain par install nahi karte: 3 second baad Chrome wala button bhi dikhao.
-  if(android)setTimeout(()=>{if(deferred)return;$('chromeBtn').hidden=false;
-   $('chromeBtn').href='intent://'+page.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(page)+';end';
-   more('Install का विकल्प न दिखे तो ऊपर "Chrome में खोलें" दबाएँ। ऐप पहले से जुड़ा हो तो होम स्क्रीन से SCC Updates खोलें।')},3000);
- }
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('gateBtn').hidden=false;$('chromeBtn').hidden=true;$('gateTxt').textContent='नीचे का बटन दबाकर SCC Updates ऐप फ़ोन में जोड़ें।'});
- $('gateBtn').onclick=()=>{if(!deferred)return;deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$('gateBtn').hidden=true;$('gateTxt').textContent='ऐप जुड़ गया हो तो अब होम स्क्रीन से SCC Updates खोलें।'})};
- $('copyBtn').onclick=()=>{const done=()=>{$('copyBtn').textContent='लिंक कॉपी हो गया'};
-  if(navigator.clipboard)navigator.clipboard.writeText(page).then(done).catch(()=>prompt('ये लिंक कॉपी करें:',page));else prompt('ये लिंक कॉपी करें:',page)};
-}
 // Nayi naukri ki suchna (OneSignal)
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 if(ONESIGNAL_APP_ID)OneSignalDeferred.push(async OS=>{await OS.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'naukri/sw.js',serviceWorkerParam:{scope:'/naukri/'}})});
@@ -215,13 +321,16 @@ function setupNotify(){
  if(!ONESIGNAL_APP_ID||!ME||!('Notification' in window))return;
  OneSignalDeferred.push(async OS=>{
   try{await OS.login(ME)}catch(e){}
+  const say=k=>{$('ntxt').dataset.t=k;$('ntxt').textContent=t(k)};
   if(Notification.permission==='granted'){$('nbox').hidden=true;return}
-  if(Notification.permission==='denied'){$('nbox').hidden=false;$('nbtn').hidden=true;$('ntxt').textContent='सूचना बंद है। फ़ोन की सेटिंग में इस ऐप की Notifications चालू करें।';return}
   $('nbox').hidden=false;
+  if(Notification.permission==='denied'){$('nbtn').hidden=true;say('ntfOff');return}
   $('nbtn').onclick=async()=>{try{await OS.Notifications.requestPermission()}catch(e){}
-   if(Notification.permission==='granted'){$('ntxt').textContent='सूचना चालू हो गई।';$('nbtn').hidden=true}};
+   if(Notification.permission==='granted'){say('ntfOn');$('nbtn').hidden=true}};
  });
 }
+paint();
+
 </script>
 </body>
 </html>
