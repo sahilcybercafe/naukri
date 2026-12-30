@@ -19,7 +19,7 @@
 :root{--ink:#13242e;--mut:#4a606c;--line:#d5e0e3;--pink:#c90f74;--sky:#bfe3ee;--ok:#1f7a3a;--warn:#9a4a12}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 'Overpass','Noto Sans Devanagari',system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 .top{background:var(--ink);color:#fbfbf2;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top b{line-height:1.2}.top small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.top{flex-wrap:wrap}.top>b{flex:1 1 0}.nos{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:15px;margin-top:-4px}.nos a{color:#ffd34d;font-weight:700;padding:7px 0;text-decoration:none}.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}#out{flex:none;min-height:40px;padding:5px 14px;font-size:15px;border-color:#fbfbf2}#tip{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--ok);border-radius:18px;padding:16px;box-shadow:0 8px 30px rgba(19,36,46,.35);animation:tipin .35s ease-out}#tip small{display:block;font-size:14px;font-weight:700;color:var(--ok)}#tip b{display:block;font-size:20px;line-height:1.35}@keyframes tipin{from{transform:translateY(120%)}}.top b{line-height:1.2}.top small{display:block;font-size:13px;font-weight:400;opacity:.8}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 28px;display:grid;gap:16px}
 .wrap>div:not(.card):not(.cta){display:grid;gap:16px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,6vw,36px);line-height:1.25;font-weight:800}h2{font-size:20px;line-height:1.35}h3{font-size:20px;line-height:1.3}
@@ -73,7 +73,8 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
 </head>
 <body>
 <div class="top"><b>SCC Updates<small>Sahil Cyber Cafe Updates</small></b>
- <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button></div></div>
+ <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button></div>
+ <div class="nos"><span>WhatsApp:</span><a href="https://wa.me/917210010912" target="_blank" rel="noopener">7210010912</a><a href="https://wa.me/917377817377" target="_blank" rel="noopener">7377817377</a></div></div>
 <a class="rib" id="rib" target="_blank" rel="noopener"><div id="ribT"></div></a>
 <div class="wrap">
  <div class="card miss" id="retry" role="status" hidden><b data-t="rtH"></b><p class="note" id="rtN" data-t="rtNew"></p><button type="button" class="pri full" id="rtB" data-t="again"></button></div>
@@ -119,7 +120,7 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
   <p class="err" id="gErr" role="alert"></p>
  </div>
  <div id="v2" hidden>
-  <div class="hero" style="display:block"><p id="hi"></p><h1 id="cnt"></h1><p class="note" id="cnt2" style="margin-top:4px"></p><div class="chips" id="prof"></div><button type="button" class="full" id="pfBtn" style="border-color:#fbfbf2" data-t="pfOpen" hidden></button></div>
+  <div class="hero" style="display:block"><div class="hrow"><p id="hi"></p><button type="button" id="out" data-t="out"></button></div><h1 id="cnt"></h1><p class="note" id="cnt2" style="margin-top:4px"></p><div class="chips" id="prof"></div><button type="button" class="full" id="pfBtn" style="border-color:#fbfbf2" data-t="pfOpen" hidden></button></div>
   <form class="card" id="pf" hidden><h2 data-t="pfH"></h2><p class="note" style="margin-top:4px" data-t="pfN"></p><div class="picks" id="picks"></div>
    <p class="err" id="pfE" role="alert"></p><button class="pri full" id="pfGo" type="submit" data-t="pfSave"></button><button type="button" class="full" id="pfX" data-t="pfNo"></button></form>
   <div class="done" id="pfDone" role="status" style="margin-top:0" hidden><b data-t="pfOk"></b></div>
@@ -135,11 +136,11 @@ details summary{cursor:pointer;font-weight:700;min-height:48px;padding:11px 0}.j
    <div class="stars" id="stars" role="group"></div><textarea id="fbT" maxlength="500"></textarea>
    <p class="err" id="fbE" role="alert"></p><button class="full" id="fbGo" type="submit" data-t="fbB"></button></form>
   <div class="done" id="fbDone" role="status" style="margin-top:0" hidden><b data-t="fbOk"></b><span data-t="fbOk2"></span></div>
-  <button type="button" id="out" data-t="out"></button>
  </div>
  <div class="cta" id="cta" style="display:block"><b data-t="ctaH"></b><p style="margin-top:8px">WhatsApp: <a href="https://wa.me/917210010912" target="_blank" rel="noopener">7210010912</a> / <a href="https://wa.me/917377817377" target="_blank" rel="noopener">7377817377</a></p>
   <p style="font-size:15px;margin-top:6px" data-t="addr"></p></div>
 </div>
+<div id="tip" role="status" hidden><small data-t="whyH"></small><b id="tipH"></b><p class="note" id="tipN" style="margin-top:4px"></p><button type="button" class="full" id="tipX" data-t="okB"></button></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbz3grdFReUIJ4VXEer8RrA0NCAWNGjxu89HDngEz6jqtStUfc3430wKq7waDRpU61jQDA/exec';
 // OneSignal App ID: account banne ke baad yahan daalein. Khaali ho to suchna wala hissa band rahega.
@@ -183,7 +184,7 @@ full:['पूरी जानकारी','Full details'],
 outQ:['लॉग आउट करें? दोबारा खोलने के लिए ID और PIN डालना होगा।','Log out? You will need your ID and PIN to log in again.'],
 sureQ:['क्या यह सही है? सेव करने के बाद आप इसे नहीं बदल पाएँगे।','Is this correct? You cannot change it after saving.'],
 fbH:['अपनी राय दें','Share your feedback'],fbN:['ऐप में क्या अच्छा लगा और क्या बेहतर हो सकता है, हमें बताएँ।','Tell us what you liked and what we can improve.'],fbP:['यहाँ लिखें','Write here'],fbB:['राय भेजें','Send feedback'],fbOk:['धन्यवाद! आपकी राय हमें मिल गई है।','Thank you! We have received your feedback.'],fbOk2:['इससे हम ऐप को और बेहतर बनाएँगे।','It will help us improve the app.'],fbMin:['रेटिंग चुनें या कुछ लिखें।','Choose a rating or write something.'],
-warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त ऑफ़िशियल वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],out:['लॉग आउट करें','Log out'],
+warn:['फ़ॉर्म भरने से पहले हर तारीख और शर्त ऑफ़िशियल वेबसाइट पर ज़रूर मिलाएँ।','Check every date and condition on the official website before you apply.'],okB:['ठीक है','OK'],out:['लॉग आउट','Log out'],
 ctaH:['एडमिशन, रजिस्ट्रेशन या सरकारी फ़ॉर्म, सब Sahil Cyber Cafe and Virtual Institute पर भरवाएँ।','Get admission, registration and government forms filled at Sahil Cyber Cafe and Virtual Institute.'],
 addr:['3204, बड़ वाला चौक, बहादुरगढ़ रोड, आज़ाद मार्केट के पास, सदर बाज़ार, दिल्ली','3204, Bar Wala Chowk, Bahadurgarh Road, Near Azad Market, Sadar Bazar, Delhi'],
 open:['फ़ॉर्म खुला है','Form open'],soon:['जल्द खुलेगा','Opening soon'],need:['आपकी जानकारी बाकी है','Your details needed'],
@@ -254,6 +255,7 @@ function paint(){
  const rb=SERV.map(x=>'<span>'+x[L]+'</span><i>•</i>').join('');$('ribT').innerHTML=rb+rb;
  $('rib').setAttribute('aria-label',(L?'Our services, ask on WhatsApp: ':'हमारी सेवाएँ, WhatsApp पर पूछें: ')+SERV.map(x=>x[L]).join(', '));
  $('why5').innerHTML=WHY.map(w=>'<li><div><b>'+w[L*2]+'</b><span>'+w[L*2+1]+'</span></div></li>').join('');
+ $('tipH').textContent=WHY[0][L*2];$('tipN').textContent=WHY[0][L*2+1];
  paintPicks();$('fbT').placeholder=t('fbP');$('fbT').setAttribute('aria-label',t('fbH'));paintStars();
  $('rib').href='https://wa.me/917210010912?text='+encodeURIComponent('Namaste, mujhe aapki services ke baare mein jaankari chahiye.');
  paintEye();if(gated)paintGate();
@@ -358,6 +360,10 @@ function jobCard(j){
   (/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(j.site)?'<a class="btn" href="https://'+esc(j.site)+'" target="_blank" rel="noopener">'+t('site')+'</a>':'')+'</div></article>';
 }
 $('jobs').addEventListener('click',e=>{if(e.target.closest('[data-fill]')){$('mfD').open=true;$('mf').scrollIntoView({block:'start'})}});
+// Login ke 12 second baad, din mein ek baar: hum alag kyon hain. Student kuch likh raha ho to ruk jaata hai.
+let TIP=0;
+function tipSoon(){clearTimeout(TIP);if(store.get('scc_tip')===dayNow())return;TIP=setTimeout(()=>{if(!LAST||$('v2').hidden)return;if(!$('pf').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return tipSoon();store.set('scc_tip',dayNow());$('tip').hidden=false},12000)}
+$('tipX').onclick=()=>{$('tip').hidden=true};
 function render(d){
  const keep={};document.querySelectorAll('#mfields [name]').forEach(e=>keep[e.name]=e.value);
  // Jiski aakhri tareekh sabse paas hai wo sabse upar, "jald khulegi" sabse neeche
@@ -398,7 +404,7 @@ function show(d){
  if(d.gate){showGate(d);return}
  $('v1').hidden=true;$('reg').hidden=true;$('v3').hidden=true;$('v2').hidden=false;
  $('askReview').hidden=d.ask!=='review';if(d.ask==='review'&&okUrl(d.review))$('revLink').href=d.review;
- render(d);
+ render(d);tipSoon();
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();$('hello').hidden=true;ERR='';if(!$('sid').value.trim()||!$('pin').value.trim()){$('err').textContent=t('both');return}
  $('err').textContent='';$('go').disabled=true;$('go').textContent=t('going');
@@ -421,7 +427,7 @@ $('revLink').addEventListener('click',()=>{$('askReview').hidden=true;doUnlock('
 $('revLater').onclick=()=>{$('askReview').hidden=true;doUnlock('review')};
 // App pichhe se wapas aaye aur din badal gaya ho to dobara ginti
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LAST&&LASTDAY&&LASTDAY!==dayNow())relogin()});
-$('out').onclick=()=>{if(!confirm(t('outQ')))return;$('retry').hidden=true;$('mfields').innerHTML='';$('mfD').open=false;RATE=0;$('fbT').value='';paintStars();$('fb').hidden=false;$('fbDone').hidden=true;$('pf').hidden=true;$('pfDone').hidden=true;LAST=null;store.set('scc_pin','');$('cta').hidden=false;DATA=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('pin').value='';if($('regLink').href)$('reg').hidden=false;scrollTo(0,0)};
+$('out').onclick=()=>{if(!confirm(t('outQ')))return;$('tip').hidden=true;$('retry').hidden=true;$('mfields').innerHTML='';$('mfD').open=false;RATE=0;$('fbT').value='';paintStars();$('fb').hidden=false;$('fbDone').hidden=true;$('pf').hidden=true;$('pfDone').hidden=true;LAST=null;store.set('scc_pin','');$('cta').hidden=false;DATA=null;$('v3').hidden=true;$('v2').hidden=true;$('v1').hidden=false;$('pin').value='';if($('regLink').href)$('reg').hidden=false;scrollTo(0,0)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
 // Nayi naukri ki suchna (OneSignal)
