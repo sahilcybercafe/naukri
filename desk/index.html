@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>SCC Kaam Desk</title><link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#eef2f4;--ink:#13242e;--mut:#55666f;--line:#d3dde2;--pink:#c9106f;--go:#0b7a43;--hold:#9a5b00;--card:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI","Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button,.b{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-align:center}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid #1f8fd6;outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:8px 12px;border:1px solid #9fb0b8;border-radius:10px;background:#fff}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:22px;margin:0 auto 0 0}header button{background:transparent;color:#fff;border-color:#56707d}header [aria-pressed=true]{background:#fff;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:20px;max-width:1400px;margin:auto;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px}}
+h2{font-size:18px;margin:18px 0 8px}section>h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.quick button{border-color:#a9c4b5}.pri{background:var(--pink);border-color:var(--pink);color:#fff}.go{background:var(--go);border-color:var(--go);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card.h{background:#fff8ea;border-color:#e8cf9d}.card b{font-size:18px;display:block}.card p{margin:2px 0;color:var(--mut)}.card .why{color:var(--hold);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#err{background:#fde8e8;color:#8f1717;padding:10px 20px;font-weight:600}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,94vw);color:var(--ink)}dialog::backdrop{background:#0b171dbb}dialog h2{margin:0 0 12px;font-size:22px}dialog form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}ul{margin:4px 0;padding-left:20px}
+#sum{font-size:17px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}td{padding:8px 12px;border-top:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+#lock{max-width:420px;margin:12vh auto;padding:20px}
+</style></head><body>
+<header><h1>SCC Kaam Desk</h1><div id="staff" class="row" style="margin:0" role="group" aria-label="Kaun kaam kar raha hai"></div></header>
+<div id="err" role="alert" hidden></div>
+<form id="lock" class="card" hidden><h2>Dukaan ka code</h2><p>Is computer par sirf ek baar dalna hai.</p><div style="display:grid;gap:12px;margin-top:10px"><input id="code" aria-label="Dukaan ka code" autocomplete="off" required><button class="pri">Kholein</button></div></form>
+<main id="app" hidden>
+<section><h2>Naya kaam</h2><form id="cmd"><input id="q" placeholder="Likhein: ignou rahul 98..." aria-label="Kaam likhein" autocomplete="off"></form><div id="hit" class="grid" style="margin-top:8px"></div>
+<h2>Print (ek tap)</h2><div id="quick" class="grid quick"></div><h2>Form aur baaki kaam</h2><div id="svc" class="grid"></div></section>
+<section><h2 id="hc"></h2><div id="run"></div><h2 id="hr"></h2><div id="hold"></div><h2>Aaj ho gaya</h2><p id="sum"></p><table><tbody id="done"></tbody></table></section>
+</main>
+<dialog id="d"><form id="df" novalidate></form></dialog>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbze2rwYH8hQY6WvqTvbjpQnyMvHiBNOHGD0ZYlrophtZOqJsEy3EyrFLn5m-wPd-sX2WA/exec';
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let CODE=st.get('desk_code')||'',WHO=st.get('desk_who')||'',D=null,SV=[],skew=0,busy=false;
+const fail=m=>{$('err').textContent=m||'';$('err').hidden=!m};
+const post=o=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);return fetch(API,{method:'POST',body:JSON.stringify(Object.assign({code:CODE},o)),signal:c.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+function take(r){if(r.error==='CODE'){CODE='';st.set('desk_code','');$('app').hidden=true;$('lock').hidden=false;fail('Code sahi nahi hai.');return false}
+ if(r.error){fail(r.error);return false}fail('');D=r;skew=r.now-Date.now();if(r.services)SV=r.services;$('lock').hidden=true;$('app').hidden=false;draw();return true}
+const load=full=>post({action:'deskList',full:!!full}).then(take).catch(()=>fail('Internet nahi chal raha. Apne aap dobara koshish hogi.'));
+async function send(o,btn){if(busy)return false;if(!WHO){fail('Pehle upar apne naam par dabayein.');scrollTo(0,0);return false}busy=true;const x=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Ruk jaiye…'}
+ o.who=WHO;o.rid=o.rid||Date.now().toString(36)+Math.random().toString(36).slice(2,7);let ok=false;
+ try{ok=take(await post(o))}catch(e){try{ok=take(await post(o))}catch(e2){fail('Save nahi hua. Internet dekh kar dobara dabayein.')}}
+ busy=false;if(btn){btn.disabled=false;btn.textContent=x}return ok}
+const mins=o=>Math.round(o.min+(o.st==='Chalu'&&o.last?(Date.now()+skew-o.last)/60000:0));
+const svc=n=>SV.find(s=>s.n===n)||{n,l:'',d:''},links=s=>s.l.split(/\s+/).filter(u=>/^https:\/\//.test(u));
+const wa=(m,t)=>'https://wa.me/91'+m+'?text='+encodeURIComponent(t),SIGN='\n\nSahil Cyber Cafe\n7210010912',nm=o=>o.name?'Namaste '+o.name+' ji':'Namaste ji';
+const A=(x,c,u)=>{const a=el('a','b '+c,x);a.href=u;a.target='_blank';a.rel='noopener';return a},B=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
+function card(o){const c=el('div','card'+(o.st==='Ruka'?' h':''));c.append(el('b','',(o.name||'Customer')+' · '+o.svc));
+ if(o.why)c.append(el('p','why','Intezaar: '+o.why));c.append(el('p','',[o.mob,o.who,mins(o)+' minute'].filter(Boolean).join(' · ')));if(o.note)c.append(el('p','',o.note));
+ const r=el('div','row');
+ if(o.st==='Ruka')r.append(B('Aage badhayein','pri',b=>send({action:'deskSet',id:o.id,op:'resume'},b)));
+ else{const L=links(svc(o.svc));L.forEach((u,i)=>r.append(A(L.length>1?'Website: '+new URL(u).hostname.replace('www.',''):'Website kholein','',u)));r.append(B('Ho gaya','go',()=>dlgDone(o)),B('Rokein','',()=>dlgHold(o)))}
+ r.append(B('Kaagaz / note','',()=>dlgInfo(o)));c.append(r);return c}
+function draw(){
+ $('staff').replaceChildren(...D.staff.map(n=>{const b=B(n,'',()=>{WHO=n;st.set('desk_who',n);fail('');draw()});b.setAttribute('aria-pressed',WHO===n);return b}));
+ const run=D.open.filter(o=>o.st==='Chalu'),hold=D.open.filter(o=>o.st==='Ruka');
+ $('hc').textContent='Chal raha hai ('+run.length+')';$('hr').textContent='Ruka hua ('+hold.length+')';$('run').replaceChildren(...run.map(card));$('hold').replaceChildren(...hold.map(card));
+ const g={};D.done.forEach(o=>{const k=g[o.svc]=g[o.svc]||{n:0,m:0,c:0};k.n++;k.m+=o.min;k.c+=o.chg});
+ $('sum').textContent=D.done.length+' kaam, hamara charge ₹'+D.done.reduce((a,o)=>a+o.chg,0);
+ $('done').replaceChildren(...Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>{const t=el('tr');t.append(el('td','',k),el('td','',v.n+(v.m>=1?' · '+Math.round(v.m/v.n)+' min':'')+' · ₹'+v.c));return t}));
+ if(!$('svc').childElementCount||SV.drawn!==SV.length){SV.drawn=SV.length;$('quick').replaceChildren(...SV.filter(s=>s.t==='Print').map(s=>B(s.n,'',()=>dlgQuick(s))));$('svc').replaceChildren(...SV.filter(s=>s.t!=='Print').map(s=>B(s.n,'',()=>dlgNew(s))))}}
+function dlg(h,parts,ok,fn){const f=$('df');f.replaceChildren(el('h2','',h),...parts);const e=el('p','');e.style.cssText='color:#8f1717;margin:0;font-weight:600';const r=el('div','row'),g=el('button','pri',ok);r.append(B('Band karein','',()=>$('d').close()));if(ok)r.append(g);f.append(e,r);f.onsubmit=async v=>{v.preventDefault();e.textContent='';const m=await fn(g);if(typeof m==='string')e.textContent=m;else if(m)$('d').close();else if(!$('err').hidden)e.textContent=$('err').textContent};if(!$('d').open)$('d').showModal();const i=f.querySelector('input');if(i)i.focus()}
+function inp(l,a){const w=el('label','',l),i=el('input');Object.assign(i,a||{});w.append(i);w.i=i;return w}
+function sel(l,o){const w=el('label','',l),i=el('select');o.forEach(x=>i.append(el('option','',x)));w.append(i);w.i=i;return w}
+const two=(...x)=>{const d=el('div','two');d.append(...x);return d},rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function docs(s){const b=el('div');const d=s.d.split(',').map(x=>x.trim()).filter(Boolean);if(d.length){b.append(el('strong','','Kaagaz'));const u=el('ul');d.forEach(x=>u.append(el('li','',x)));b.append(u)}return b}
+function dlgQuick(s){const c=inp('Kitne rupaye liye',{type:'number',min:0,inputMode:'numeric',required:true}),m=sel('Payment',['Cash','Online']),id=rid();dlg(s.n,[two(c,m)],'Save karein',g=>c.i.value===''?'Rupaye likhein.':send({action:'deskAdd',quick:true,svc:s.n,charge:c.i.value,mode:m.i.value,rid:id},g))}
+function dlgNew(s,n,p){const a=inp('Customer ka naam',{maxLength:60,value:n||''}),m=inp('WhatsApp number',{type:'tel',inputMode:'numeric',maxLength:14,value:p||''}),o=inp('Note (zaroori nahi)',{maxLength:200,placeholder:s.n==='Doosra kaam'?'Kya kaam hai':''}),id=rid();
+ dlg(s.n,[a,m,o,docs(s)],'Kaam shuru karein',g=>{if(!a.i.value.trim())return'Naam likhein.';if(!/^(0|91)?[6-9]\d{9}$/.test(m.i.value.replace(/\D/g,'')))return'Number 10 ank ka hona chahiye.';const L=links(s);if(!WHO)return'Pehle upar apne naam par dabayein.';return send({action:'deskAdd',svc:s.n,name:a.i.value,mobile:m.i.value,note:o.i.value,rid:id},g)})}
+function dlgHold(o){const w=sel('Kis cheez ka intezaar hai',['Doosra customer aa gaya','OTP','Kaagaz','Payment','Website nahi chal rahi','Customer wapas aayega','Sahil ji se poochna hai']),id=rid();dlg('Kaam rokein: '+(o.name||o.svc),[w],'Rokein',g=>send({action:'deskSet',id:o.id,op:'pause',why:w.i.value,rid:id},g))}
+function dlgDone(o){const f=inp('Sarkari fees ₹',{type:'number',min:0,inputMode:'numeric'}),c=inp('Hamara charge ₹',{type:'number',min:0,inputMode:'numeric'}),m=sel('Payment',['Cash','Online','Baaki']),id=rid();
+ dlg('Ho gaya: '+(o.name||o.svc),[two(f,c),m],'Kaam poora karein',async g=>{if(c.i.value==='')return'Hamara charge likhein, kuch nahi liya to 0.';const ok=await send({action:'deskSet',id:o.id,op:'done',fee:f.i.value,charge:c.i.value,mode:m.i.value,rid:id},g);if(ok&&o.mob){setTimeout(()=>dlg('Customer ko message bhejein',[el('p','',(o.name||'')+' · '+o.mob),A('WhatsApp par bhejein','go',wa(o.mob,nm(o)+' 🙏\n\nAapka kaam ho gaya hai: *'+o.svc+'*\n\nReceipt sambhal kar rakhein. Aage kisi bhi jaankari ke liye isi number par message karein.'+SIGN))],'',()=>true),50)}return ok})}
+function dlgInfo(o){const s=svc(o.svc),n=inp('Note',{maxLength:300,value:o.note}),x=[docs(s)];const d=s.d.split(',').map(y=>y.trim()).filter(Boolean);if(o.mob)x.push(A('Kaagaz WhatsApp par mangwayein','',wa(o.mob,nm(o)+' 🙏\n\nAapke kaam *'+o.svc+'* ke liye '+(d.length?'yeh bhej dein ya saath layein:\n'+d.map(y=>'✅ '+y).join('\n'):'zaroori kaagaz saath layein.')+SIGN)));
+ x.push(n,B('Kaam cancel karein','',b=>{if(b.dataset.s){send({action:'deskSet',id:o.id,op:'cancel'},b).then(k=>k&&$('d').close())}else{b.dataset.s=1;b.textContent='Pakka cancel? Dobara dabayein'}}));dlg((o.name||'Customer')+' · '+o.svc,x,'Note save karein',g=>send({action:'deskSet',id:o.id,op:'note',note:n.i.value},g))}
+// "ignou rahul 98..." se kaam, naam aur number nikaalna
+function parse(t){let m='';t=t.replace(/(?:\+?91[\s-]?)?[6-9](?:[\s-]?\d){9}\b/,x=>{m=x.replace(/\D/g,'').slice(-10);return' '});const w=t.toLowerCase().split(/[\s,]+/).filter(Boolean);
+ const sc=SV.map(s=>{const k=(s.n+' '+s.k).toLowerCase().split(/[\s,\/()]+/).filter(Boolean),u=w.filter(x=>k.some(y=>y===x||(x.length>2&&y.startsWith(x))));return{s,u,n:u.reduce((a,x)=>a+(k.includes(x)?2:1),0)}}).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,4);
+ const stop=['form','ka','ki','ke','karna','hai','apply','card'];return sc.map(x=>({s:x.s,m,name:w.filter(y=>!x.u.includes(y)&&!stop.includes(y)).join(' ').replace(/(^|\s)[a-z]/g,c=>c.toUpperCase())}))}
+const go=h=>{$('q').value='';$('hit').replaceChildren();h.s.t==='Print'?dlgQuick(h.s):dlgNew(h.s,h.name,h.m)};
+$('q').oninput=()=>$('hit').replaceChildren(...($('q').value.trim()?parse($('q').value):[]).map((h,i)=>B(h.s.n+(h.name?': '+h.name:''),i?'':'pri',()=>go(h))));
+$('cmd').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;const h=parse(v)[0];if(h)go(h);else{$('q').value='';dlgNew(svc('Doosra kaam'));$('df').querySelectorAll('input')[2].value=v}};
+$('lock').onsubmit=e=>{e.preventDefault();CODE=$('code').value.trim();load(true).then(ok=>{if(ok){st.set('desk_code',CODE);$('code').value=''}})};
+if(CODE)load(true);else $('lock').hidden=false;
+setInterval(()=>{if(CODE&&!busy&&!$('d').open&&document.visibilityState==='visible'&&D)load()},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CODE&&!busy&&!$('d').open)load(!D)});
+}
+</script></body></html>
